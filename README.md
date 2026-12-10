@@ -35,7 +35,7 @@ The Apache-2.0 weights above give you the core 0.85B extraction model.
 
 For **production DACH accounting software** (ERP, DMS, document scanners, pre-accounting) that needs:
 - **Drop-in, server-free in-process C-ABI SDK** (zero `llama-server` daemon, embeds directly into .NET, Java, C++, Go, Swift, or Python clients)
-- **Hardened Deterministic Accounting Ampel Engine** (**99.7% green gross precision**, Tier-0 ZUGFeRD / Factur-X XML fast-path, born-digital PDFium text-layer grounding, Mod-97 IBAN logprob repair, Bewirtungsbeleg & multi-currency rules, 300-DPI conditional foveation)
+- **Hardened Deterministic Accounting Ampel Engine** (Tier-0 ZUGFeRD / Factur-X XML fast-path, born-digital PDFium text-layer grounding, Mod-97 IBAN logprob repair, Bewirtungsbeleg & multi-currency rules, 300-DPI conditional foveation)
 - **100% offline DSGVO / § 203 StGB compliance (kein AVV, €0 marginal per-page cloud COGS)**
 - **Ongoing quarterly model & German tax-law updates + commercial legal indemnification**
 
