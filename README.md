@@ -2,11 +2,11 @@
 
 **[Quickstart](#quickstart)** | **[Model Files](#model-files)** | **[Benchmarks](#benchmarks)** | **[JSON Schema](schema.py)** | **[Commercial OEM SDK](#production-and-commercial-oem)** | **[License](LICENSE)**
 
-A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and international accounting documents. Built on `lightonai/LightOnOCR-3-0.8B` (0.85B hybrid Gated DeltaNet + ViT), it turns smartphone photos and scans directly into schema-valid accounting JSON or clean Markdown on standard CPU with zero cloud calls.
+A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and international accounting documents. It turns smartphone photos and scans directly into schema-valid accounting JSON or clean Markdown on standard CPU with zero cloud calls.
 
 - **German and EU accounting focus:** *Eingangsrechnungen*, *Kassenbons* and *Bewirtungsbelege* (including handwritten tips), *Kontoauszüge* with `S`/`H` debit-credit markers, *Lohnabrechnungen*, and automatic abstention (`doc_type: "other"`) on non-booking documents.
 - **Strong offline CPU accuracy:** `86.7%` booking-ready JSON on unseen third-party `BelegBench-DE-60` (zero shared templates) and `61.7%` on severely degraded smartphone photos (`+16.7` points over `Gemini 3.1 Flash Lite` Cloud API).
-- **Compact GGUF footprint:** `515 MiB` (`Q4_K_M`) + `196 MiB` (`mmproj-F16`) = `711 MiB` total on disk, with Gated DeltaNet layers preserved in F16 so 4-bit quantization keeps exact digit and amount fidelity.
+- **Compact GGUF footprint:** `711 MiB` total on disk (`515 MiB` `Q4_K_M` weights + `196 MiB` vision projector), quantized for high digit and amount fidelity on standard CPU.
 - **Permissive open weights:** Standalone commercial use permitted under **Apache-2.0**. Commercial OEM runtime (`klaracase Beleg OCR SDK`) is available below for vendors embedding a native C-ABI / WASM engine with verified accounting checks.
 
 <div align="center">
@@ -137,7 +137,7 @@ sha256sum --ignore-missing -c SHA256SUMS.txt
 
 ## Benchmarks
 
-Every `klaracase` result below was measured locally on standard CPU using the **515 MiB `Q4_K_M` GGUF** at `temperature=0.0` (`0.00 EUR/page`, zero cloud calls) with the same deterministic accounting scorer used for cloud baselines.
+Every `klaracase` result below was measured locally on standard CPU using the **711 MiB total `Q4_K_M` bundle** (`515 MiB` weights + `196 MiB` vision projector) at `temperature=0.0` (`0.00 EUR/page`, zero cloud calls) with the same deterministic accounting scorer used for cloud baselines.
 
 ### 1. Unseen Third-Party `BelegBench-DE-60` (`keyvan-ai/belegbench`)
 
@@ -146,11 +146,11 @@ Zero shared templates or renderers with our training corpus (30 clean + 30 degra
 | Model | Runtime | Booking-Ready | Clean / Degraded | Exact Total |
 | :--- | :--- | ---: | ---: | ---: |
 | **Open-Weight Models (Standalone)** | | | | |
-| **`klaracase/beleg-ocr-0.8b` (JSON)** | **CPU · 515 MiB** | **86.7%** | **93.3% / 80.0%** | **96.7%** |
-| **`klaracase/beleg-ocr-0.8b` (MD)** | **CPU · 515 MiB** | **70.0%** | 76.7% / **63.3%** | **100.0%** |
+| **`klaracase/beleg-ocr-0.8b` (JSON)** | **CPU · 711 MiB** | **86.7%** | **93.3% / 80.0%** | **96.7%** |
+| **`klaracase/beleg-ocr-0.8b` (MD)** | **CPU · 711 MiB** | **70.0%** | 76.7% / **63.3%** | **100.0%** |
 | `PaddleOCR PP-OCRv4` (MD) | CPU · ONNX | 33.3% | 36.7% / 30.0% | 95.0% |
 | **Commercial Systems & Cloud APIs** | | | | |
-| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **OEM CPU · 515 MiB** | **93.3%** | **100.0% / 86.7%** | **98.3%** |
+| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **OEM CPU · 711 MiB** | **93.3%** | **100.0% / 86.7%** | **98.3%** |
 | `Mistral OCR` (MD) | Cloud OCR API | 68.3% | 76.7% / 60.0% | **100.0%** |
 | `Gemini 3.1 Flash Lite`* (JSON) | Cloud LLM API | 96.7% | 100.0% / 93.3% | 98.3% |
 
@@ -161,12 +161,12 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 | Model | Runtime | JSON Ready | MD Ready | Critical Facts |
 | :--- | :--- | ---: | ---: | ---: |
 | **Open-Weight Models (Standalone)** | | | | |
-| **`klaracase/beleg-ocr-0.8b` (Q4)** | **CPU · 515 MiB** | **61.7%** | **55.0%** | **93.9%** |
+| **`klaracase/beleg-ocr-0.8b` (Q4)** | **CPU · 711 MiB** | **61.7%** | **55.0%** | **93.9%** |
 | `LightOnOCR-3-0.8B` (base) | Local | 0.0% | 26.7% | 86.6% |
 | `Qwen3.5-2B` (base) | Local | 1.7% | 23.3% | 84.1% |
 | `PaddleOCR PP-OCRv4` | CPU · ONNX | N/A | 0.0% | 71.2% |
 | **Commercial Systems & Cloud APIs** | | | | |
-| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **OEM CPU · 515 MiB** | **83.3%** | N/A | **96.0%** |
+| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **OEM CPU · 711 MiB** | **83.3%** | N/A | **96.0%** |
 | `Mistral OCR` | Cloud OCR API | N/A | 13.3% | 66.5% |
 | `Gemini 3.1 Flash Lite`* | Cloud LLM API | 45.0% | 60.0% | 93.5% |
 
@@ -210,7 +210,7 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 
 </details>
 
-*\*Cloud frontier LLM reference (`Gemini 3.1 Flash Lite`, paid cloud inference). `klaracase/beleg-ocr-0.8b` + OEM SDK (`klaracase Beleg OCR SDK`) runs the same 515 MiB open-weight model inside our commercially licensed offline runtime (C-ABI, Rust, WASM) with verified extraction, field-level confidence flags, and deterministic GoBD / DATEV / EN 16931 accounting validation.*
+*\*Cloud frontier LLM reference (`Gemini 3.1 Flash Lite`, paid cloud inference). `klaracase/beleg-ocr-0.8b` + OEM SDK (`klaracase Beleg OCR SDK`) runs the same 711 MiB open-weight bundle (`515 MiB` Q4 + `196 MiB` vision projector) inside our commercially licensed offline runtime (C-ABI, Rust, WASM) with verified extraction, field-level confidence flags, and deterministic GoBD / DATEV / EN 16931 accounting validation.*
 
 ## Production and Commercial OEM
 
