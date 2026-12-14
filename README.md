@@ -254,7 +254,7 @@ For OEM evaluation libraries (Linux, macOS, Windows C-ABI, Rust, WASM), benchmar
 ## Limitations
 
 - **Domain focus:** Tuned primarily for German and EU/DACH accounting layouts (`EUR`, `CHF`, `USD`, `GBP`). Non-Latin scripts and general-purpose natural scene OCR are out of scope.
-- **Single-page image input:** Feed one rendered page image per call (`>= 150 DPI` recommended for small thermal receipts and dense bank statements).
+- **Per-page image input (multi-page PDFs via pipeline):** Like all VLM OCR models, the model processes one rendered page image per call (`>= 150 DPI` recommended via `pypdfium2` or `pdftoppm`). For Markdown OCR, concatenate page outputs; for multi-page accounting JSON (line-item or bank-statement merging and cross-page total reconciliation), merge pages in your pipeline or use the OEM SDK.
 - **Not tax or legal advice:** Always reconcile extracted totals against your accounting rules before booking.
 
 ## License and Attribution
