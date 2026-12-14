@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 392" width="100%" role="img" aria-label="klaracase Beleg OCR 0.8B benchmark comparison on BelegBench-DE-60 and hard smartphone photos">
+  <rect x="1" y="1" width="818" height="390" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">klaracase Beleg OCR 0.8B: Offline CPU Accuracy vs. OCR Peers and Cloud LLM Reference</text>
+  <text x="28" y="54" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#475569">Booking-ready document rate (%) on 515 MiB Q4_K_M GGUF (standard CPU, temperature 0.0, 0.00 EUR/page)</text>
+
+  <!-- Legend -->
+  <g transform="translate(28, 70)">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#16a34a"/>
+    <text x="15" y="9" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Apache-2.0 Open Weights (CPU)</text>
+    <rect x="206" y="0" width="10" height="10" rx="2" fill="#166534"/>
+    <text x="221" y="9" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Commercial OEM SDK (CPU)</text>
+    <rect x="394" y="0" width="10" height="10" rx="2" fill="#64748b"/>
+    <text x="409" y="9" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">OCR Peers</text>
+    <rect x="492" y="0" width="10" height="10" rx="2" fill="#6366f1"/>
+    <text x="507" y="9" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Cloud Frontier LLM Ref*</text>
+  </g>
+
+  <line x1="28" y1="92" x2="792" y2="92" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Left Panel: BelegBench-DE-60 -->
+  <g transform="translate(28, 108)">
+    <text x="0" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Unseen BelegBench-DE-60 (Third-Party)</text>
+    <text x="0" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">Zero shared templates · 30 clean + 30 degraded</text>
+
+    <!-- Grid lines (plot x=142..330, width=188 for 100%) -->
+    <line x1="142" y1="44" x2="142" y2="226" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="236" y1="44" x2="236" y2="226" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="330" y1="44" x2="330" y2="226" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- Row 1: SDK 93.3% -> 175.4 -->
+    <text x="0" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#166534">Beleg OCR SDK (JSON)</text>
+    <rect x="142" y="50" width="175.4" height="20" rx="3" fill="#166534"/>
+    <text x="323" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0f172a">93.3%</text>
+
+    <!-- Row 2: Open 0.8B 86.7% -> 163.0 -->
+    <text x="0" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#15803d">Beleg OCR 0.8B (JSON)</text>
+    <rect x="142" y="86" width="163.0" height="20" rx="3" fill="#16a34a"/>
+    <text x="311" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0f172a">86.7%</text>
+
+    <!-- Row 3: Gemini 96.7% -> 181.8 -->
+    <text x="0" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Gemini 3.1 FL* (JSON)</text>
+    <rect x="142" y="122" width="181.8" height="20" rx="3" fill="#6366f1" fill-opacity="0.82"/>
+    <text x="329" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">96.7%</text>
+
+    <!-- Row 4: Mistral OCR 68.3% -> 128.4 -->
+    <text x="0" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Mistral OCR (Cloud)</text>
+    <rect x="142" y="158" width="128.4" height="20" rx="3" fill="#64748b"/>
+    <text x="276" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">68.3%</text>
+
+    <!-- Row 5: PaddleOCR 33.3% -> 62.6 -->
+    <text x="0" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">PaddleOCR v4 (CPU)</text>
+    <rect x="142" y="194" width="62.6" height="20" rx="3" fill="#94a3b8"/>
+    <text x="210" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">33.3%</text>
+
+    <text x="142" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">0%</text>
+    <text x="226" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">50%</text>
+    <text x="312" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">100%</text>
+  </g>
+
+  <!-- Vertical divider -->
+  <line x1="414" y1="108" x2="414" y2="352" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Right Panel: Hard Smartphone Photos -->
+  <g transform="translate(432, 108)">
+    <text x="0" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Hard Smartphone Photos (60 Degraded)</text>
+    <text x="0" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">Glare, shadows, stains, stamps · strict JSON &amp; MD</text>
+
+    <!-- Grid lines (plot x=138..326, width=188 for 100%) -->
+    <line x1="138" y1="44" x2="138" y2="226" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="232" y1="44" x2="232" y2="226" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="326" y1="44" x2="326" y2="226" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- Row 1: SDK 83.3% -> 156.6 -->
+    <text x="0" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#166534">Beleg OCR SDK (JSON)</text>
+    <rect x="138" y="50" width="156.6" height="20" rx="3" fill="#166534"/>
+    <text x="300" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0f172a">83.3%</text>
+
+    <!-- Row 2: Open 0.8B 61.7% -> 116.0 -->
+    <text x="0" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#15803d">Beleg OCR 0.8B (JSON)</text>
+    <rect x="138" y="86" width="116.0" height="20" rx="3" fill="#16a34a"/>
+    <text x="260" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0f172a">61.7%</text>
+
+    <!-- Row 3: Gemini 45.0% -> 84.6 -->
+    <text x="0" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Gemini 3.1 FL* (JSON)</text>
+    <rect x="138" y="122" width="84.6" height="20" rx="3" fill="#6366f1" fill-opacity="0.82"/>
+    <text x="228" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">45.0%</text>
+
+    <!-- Row 4: LightOnOCR-3-0.8B 26.7% (MD) -> 50.2 -->
+    <text x="0" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">LightOnOCR-3 (MD)</text>
+    <rect x="138" y="158" width="50.2" height="20" rx="3" fill="#64748b"/>
+    <text x="194" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">26.7%</text>
+
+    <!-- Row 5: Mistral OCR 13.3% (MD) -> 25.0 -->
+    <text x="0" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Mistral OCR (Cloud)</text>
+    <rect x="138" y="194" width="25.0" height="20" rx="3" fill="#94a3b8"/>
+    <text x="169" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">13.3%</text>
+
+    <text x="138" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">0%</text>
+    <text x="222" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">50%</text>
+    <text x="308" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">100%</text>
+  </g>
+
+  <!-- Footer note -->
+  <line x1="28" y1="362" x2="792" y2="362" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="380" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#64748b">*Cloud API reference: Gemini 3.1 Flash Lite (paid cloud inference). Base LightOnOCR-3-0.8B and Mistral OCR scored in Markdown; strict JSON scores 0.0% / N/A.</text>
+</svg>
