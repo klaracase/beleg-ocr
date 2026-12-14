@@ -146,11 +146,11 @@ Zero shared templates or renderers with our training corpus (30 clean + 30 degra
 | Model | Runtime | Booking-Ready | Clean / Degraded | Exact Total |
 | :--- | :--- | ---: | ---: | ---: |
 | **Open-Weight Models (Standalone)** | | | | |
-| **`klaracase Beleg OCR 0.8B` (JSON)** | **CPU · 515 MiB** | **86.7%** | **93.3% / 80.0%** | **96.7%** |
-| **`klaracase Beleg OCR 0.8B` (MD)** | **CPU · 515 MiB** | **70.0%** | 76.7% / **63.3%** | **100.0%** |
+| **`klaracase/beleg-ocr-0.8b` (JSON)** | **CPU · 515 MiB** | **86.7%** | **93.3% / 80.0%** | **96.7%** |
+| **`klaracase/beleg-ocr-0.8b` (MD)** | **CPU · 515 MiB** | **70.0%** | 76.7% / **63.3%** | **100.0%** |
 | `PaddleOCR PP-OCRv4` (MD) | CPU · ONNX | 33.3% | 36.7% / 30.0% | 95.0% |
 | **Commercial Systems & Cloud APIs** | | | | |
-| **`klaracase Beleg OCR SDK` (JSON)** | **OEM CPU · 515 MiB** | **93.3%** | **100.0% / 86.7%** | **98.3%** |
+| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **OEM CPU · 515 MiB** | **93.3%** | **100.0% / 86.7%** | **98.3%** |
 | `Mistral OCR` (MD) | Cloud OCR API | 68.3% | 76.7% / 60.0% | **100.0%** |
 | `Gemini 3.1 Flash Lite`* (JSON) | Cloud LLM API | 96.7% | 100.0% / 93.3% | 98.3% |
 
@@ -161,12 +161,12 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 | Model | Runtime | JSON Ready | MD Ready | Critical Facts |
 | :--- | :--- | ---: | ---: | ---: |
 | **Open-Weight Models (Standalone)** | | | | |
-| **`klaracase Beleg OCR 0.8B` (Q4)** | **CPU · 515 MiB** | **61.7%** | **55.0%** | **93.9%** |
+| **`klaracase/beleg-ocr-0.8b` (Q4)** | **CPU · 515 MiB** | **61.7%** | **55.0%** | **93.9%** |
 | `LightOnOCR-3-0.8B` (base) | Local | 0.0% | 26.7% | 86.6% |
 | `Qwen3.5-2B` (base) | Local | 1.7% | 23.3% | 84.1% |
 | `PaddleOCR PP-OCRv4` | CPU · ONNX | N/A | 0.0% | 71.2% |
 | **Commercial Systems & Cloud APIs** | | | | |
-| **`klaracase Beleg OCR SDK`** | **OEM CPU · 515 MiB** | **83.3%** | N/A | **96.0%** |
+| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **OEM CPU · 515 MiB** | **83.3%** | N/A | **96.0%** |
 | `Mistral OCR` | Cloud OCR API | N/A | 13.3% | 66.5% |
 | `Gemini 3.1 Flash Lite`* | Cloud LLM API | 45.0% | 60.0% | 93.5% |
 
@@ -177,8 +177,8 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 
 | Model | Ready | Schema | Reconciled | Exact Total | Bank `S`/`H` | Payroll |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`klaracase Beleg OCR SDK`** | **83.3%** | **100.0%** | **91.7%** | **95.0%** | **86.7%** | **86.7%** |
-| **`klaracase Beleg OCR 0.8B` (Q4)** | **61.7%** | **100.0%** | **76.7%** | **91.7%** | **60.0%** | **66.7%** |
+| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **83.3%** | **100.0%** | **91.7%** | **95.0%** | **86.7%** | **86.7%** |
+| **`klaracase/beleg-ocr-0.8b` (Q4)** | **61.7%** | **100.0%** | **76.7%** | **91.7%** | **60.0%** | **66.7%** |
 | `Gemini 3.1 Flash Lite`* | 45.0% | 100.0% | 61.7% | 86.7% | 13.3% | 6.7% |
 | `Qwen3.5-2B` (base) | 1.7% | 31.7% | 1.7% | 11.7% | 0.0% | 0.0% |
 | `LightOnOCR-3-0.8B` (base) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
@@ -187,7 +187,7 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 
 | Model | Ready | Critical Facts | Bank `S`/`H` Signs | Table Rows |
 | :--- | ---: | ---: | ---: | ---: |
-| **`klaracase Beleg OCR 0.8B` (Q4)** | **55.0%** | **93.9%** | **95.5%** | **95.2%** |
+| **`klaracase/beleg-ocr-0.8b` (Q4)** | **55.0%** | **93.9%** | **95.5%** | **95.2%** |
 | `LightOnOCR-3-0.8B` (base) | 26.7% | 86.6% | 95.4% | 90.0% |
 | `Qwen3.5-2B` (base) | 23.3% | 84.1% | 92.4% | 86.9% |
 | `Mistral OCR` (Cloud API) | 13.3% | 66.5% | 57.0% | 72.1% |
@@ -198,8 +198,8 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 
 | Model | Mode | Booking-Ready | Critical Facts | Exact Totals / `S`/`H` |
 | :--- | :--- | ---: | ---: | ---: |
-| **`klaracase Beleg OCR 0.8B` (Q4)** | **MD · CPU** | **100.0% (60/60)** | **100.0%** | **100.0%** |
-| **`klaracase Beleg OCR 0.8B` (Q4)** | **JSON · CPU** | **98.3% (59/60)** | **100.0%** | **100.0%** |
+| **`klaracase/beleg-ocr-0.8b` (Q4)** | **MD · CPU** | **100.0% (60/60)** | **100.0%** | **100.0%** |
+| **`klaracase/beleg-ocr-0.8b` (Q4)** | **JSON · CPU** | **98.3% (59/60)** | **100.0%** | **100.0%** |
 | `LightOnOCR-3-0.8B` (base) | MD · Local | 98.3% (59/60) | 99.8% | 100.0% |
 | `LightOnOCR-3-4B` (base) | MD · Local | 91.7% (55/60) | 98.4% | 99.3% |
 | `Qwen3.5-2B` (base) | MD · Local | 85.0% (51/60) | 96.5% | 98.7% |
@@ -210,13 +210,13 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 
 </details>
 
-*\*Cloud frontier LLM reference (`Gemini 3.1 Flash Lite`, paid cloud inference). `klaracase Beleg OCR SDK` is a commercially licensed offline runtime (C-ABI, Rust, WASM) that pairs these open weights with verified extraction, field-level confidence flags, and deterministic GoBD / DATEV / EN 16931 accounting validation.*
+*\*Cloud frontier LLM reference (`Gemini 3.1 Flash Lite`, paid cloud inference). `klaracase/beleg-ocr-0.8b` + OEM SDK (`klaracase Beleg OCR SDK`) runs the same 515 MiB open-weight model inside our commercially licensed offline runtime (C-ABI, Rust, WASM) with verified extraction, field-level confidence flags, and deterministic GoBD / DATEV / EN 16931 accounting validation.*
 
 ## Production and Commercial OEM
 
-The Apache-2.0 weights above run standalone for commercial use via `llama.cpp`. For ERP, DMS, scanner, and pre-accounting vendors that embed a zero-server engine directly inside desktop, mobile, server, or browser software, klaracase offers an annual commercial OEM license for **`klaracase Beleg OCR SDK`**:
+The Apache-2.0 weights above run standalone for commercial use via `llama.cpp`. For ERP, DMS, scanner, and pre-accounting vendors that embed a zero-server engine directly inside desktop, mobile, server, or browser software, klaracase offers an annual commercial OEM license for **`klaracase Beleg OCR SDK`** (wrapping `klaracase/beleg-ocr-0.8b`):
 
-| Capability | `klaracase Beleg OCR 0.8B` (Apache-2.0) | `klaracase Beleg OCR SDK` (Commercial OEM) |
+| Capability | `klaracase/beleg-ocr-0.8b` (Apache-2.0) | `klaracase/beleg-ocr-0.8b` + OEM SDK |
 | :--- | :--- | :--- |
 | **Execution** | 100% offline CPU (GGUF / `llama.cpp`) | 100% offline CPU or browser (native C-ABI, Rust, WASM) |
 | **Output** | Strict accounting JSON and clean Markdown | Verified booking-ready JSON with 3-state confidence flags |
@@ -225,7 +225,7 @@ The Apache-2.0 weights above run standalone for commercial use via `llama.cpp`. 
 | **Accounting validation** | Bring your own post-processing | Deterministic VAT arithmetic, Mod-97 IBAN, tip, and GoBD / DATEV checks |
 | **Packaging & support** | Self-managed weights, community support | Embeddable library without daemons, white-label OEM rights, updates, SLA |
 
-For OEM evaluation libraries (Linux, macOS, Windows C-ABI, Rust, WASM) and licensing terms, contact klaracase: https://klaracase.de/support
+For OEM evaluation libraries (Linux, macOS, Windows C-ABI, Rust, WASM), benchmarks, and licensing details, see the klaracase Beleg OCR OEM page: [https://klaracase.de/en/modelle/beleg-ocr](https://klaracase.de/en/modelle/beleg-ocr) ([Deutsch](https://klaracase.de/modelle/beleg-ocr)).
 
 ## Limitations
 
