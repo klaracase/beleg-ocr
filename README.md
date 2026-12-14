@@ -145,14 +145,10 @@ Zero shared templates or renderers with our training corpus (30 clean + 30 degra
 
 | Model | Runtime | Booking-Ready | Clean / Degraded | Exact Total |
 | :--- | :--- | ---: | ---: | ---: |
-| **Open-Weight Models (Standalone)** | | | | |
 | **`klaracase/beleg-ocr-0.8b` (JSON)** | **CPU · 711 MiB** | **86.7%** | **93.3% / 80.0%** | **96.7%** |
 | **`klaracase/beleg-ocr-0.8b` (MD)** | **CPU · 711 MiB** | **70.0%** | 76.7% / **63.3%** | **100.0%** |
-| `PaddleOCR PP-OCRv4` (MD) | CPU · ONNX | 33.3% | 36.7% / 30.0% | 95.0% |
-| **Commercial Systems & Cloud APIs** | | | | |
-| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **OEM CPU · 711 MiB** | **93.3%** | **100.0% / 86.7%** | **98.3%** |
 | `Mistral OCR` (MD) | Cloud OCR API | 68.3% | 76.7% / 60.0% | **100.0%** |
-| `Gemini 3.1 Flash Lite`* (JSON) | Cloud LLM API | 96.7% | 100.0% / 93.3% | 98.3% |
+| `PaddleOCR PP-OCRv4` (MD) | CPU · ONNX | 33.3% | 36.7% / 30.0% | 95.0% |
 
 ### 2. Hard Smartphone Photos (60 Severely Degraded Documents)
 
@@ -160,15 +156,11 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 
 | Model | Runtime | JSON Ready | MD Ready | Critical Facts |
 | :--- | :--- | ---: | ---: | ---: |
-| **Open-Weight Models (Standalone)** | | | | |
 | **`klaracase/beleg-ocr-0.8b` (Q4)** | **CPU · 711 MiB** | **61.7%** | **55.0%** | **93.9%** |
 | `LightOnOCR-3-0.8B` (base) | Local | 0.0% | 26.7% | 86.6% |
 | `Qwen3.5-2B` (base) | Local | 1.7% | 23.3% | 84.1% |
-| `PaddleOCR PP-OCRv4` | CPU · ONNX | N/A | 0.0% | 71.2% |
-| **Commercial Systems & Cloud APIs** | | | | |
-| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **OEM CPU · 711 MiB** | **83.3%** | N/A | **96.0%** |
 | `Mistral OCR` | Cloud OCR API | N/A | 13.3% | 66.5% |
-| `Gemini 3.1 Flash Lite`* | Cloud LLM API | 45.0% | 60.0% | 93.5% |
+| `PaddleOCR PP-OCRv4` | CPU · ONNX | N/A | 0.0% | 71.2% |
 
 <details>
 <summary>Full metric breakdown: Hard Smartphone Photos (strict JSON &amp; Markdown) + Standard Scans (60 docs)</summary>
@@ -177,9 +169,7 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 
 | Model | Ready | Schema | Reconciled | Exact Total | Bank `S`/`H` | Payroll |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`klaracase/beleg-ocr-0.8b` + OEM SDK** | **83.3%** | **100.0%** | **91.7%** | **95.0%** | **86.7%** | **86.7%** |
 | **`klaracase/beleg-ocr-0.8b` (Q4)** | **61.7%** | **100.0%** | **76.7%** | **91.7%** | **60.0%** | **66.7%** |
-| `Gemini 3.1 Flash Lite`* | 45.0% | 100.0% | 61.7% | 86.7% | 13.3% | 6.7% |
 | `Qwen3.5-2B` (base) | 1.7% | 31.7% | 1.7% | 11.7% | 0.0% | 0.0% |
 | `LightOnOCR-3-0.8B` (base) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 
@@ -192,7 +182,6 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 | `Qwen3.5-2B` (base) | 23.3% | 84.1% | 92.4% | 86.9% |
 | `Mistral OCR` (Cloud API) | 13.3% | 66.5% | 57.0% | 72.1% |
 | `PaddleOCR PP-OCRv4` | 0.0% | 71.2% | 68.4% | 27.8% |
-| `Gemini 3.1 Flash Lite`* (Cloud API) | 60.0% | 93.5% | 96.6% | 97.5% |
 
 **Standard Scans and Phone Photos (60 documents):**
 
@@ -206,11 +195,8 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 | `Infinity-Parser2-Flash` | MD · Local | 80.0% (48/60) | 98.3% | 97.5% |
 | `Mistral OCR` | MD · Cloud API | 75.0% (45/60) | 96.7% | 95.1% |
 | `PaddleOCR PP-OCRv4` | MD · CPU | 23.3% (14/60) | 94.6% | 92.1% |
-| `Gemini 3.1 Flash Lite`* | MD · Cloud API | 100.0% (60/60) | 100.0% | 100.0% |
 
 </details>
-
-*\*Cloud frontier LLM reference (`Gemini 3.1 Flash Lite`, paid cloud inference). `klaracase/beleg-ocr-0.8b` + OEM SDK (`klaracase Beleg OCR SDK`) runs the same 711 MiB open-weight bundle (`515 MiB` Q4 + `196 MiB` vision projector) inside our commercially licensed offline runtime (C-ABI, Rust, WASM) with verified extraction, field-level confidence flags, and deterministic GoBD / DATEV / EN 16931 accounting validation.*
 
 ## Production and Commercial OEM
 
