@@ -1,23 +1,71 @@
 # klaracase Beleg OCR 0.8B
 
-**[Quickstart](#quickstart)** | **[Model Files](#model-files)** | **[Benchmarks](#benchmarks)** | **[JSON Schema](schema.py)** | **[Commercial OEM SDK](#production-and-commercial-oem)** | **[License](LICENSE)**
+**[Try It Out](#try-it-out)** | **[Model Files](#model-files)** | **[Benchmarks](#benchmarks)** | **[JSON Schema](schema.py)** | **[Commercial OEM SDK](#production-and-commercial-oem)** | **[License](LICENSE)**
 
-A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and international accounting documents. It turns smartphone photos and scans directly into schema-valid accounting JSON or clean Markdown on standard CPU with zero cloud calls.
+A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and international accounting documents. It turns smartphone photos and scans directly into schema-valid accounting JSON or clean Markdown on an **everyday laptop, modern smartphone, or GPU-free server** (~1.5 GB RAM, zero cloud calls).
 
 - **German and EU accounting focus:** *Eingangsrechnungen*, *Kassenbons* and *Bewirtungsbelege* (including handwritten tips), *Kontoauszüge* with `S`/`H` debit-credit markers, *Lohnabrechnungen*, and automatic abstention (`doc_type: "other"`) on non-booking documents.
-- **Strong offline CPU accuracy:** `86.7%` booking-ready JSON on unseen third-party `BelegBench-DE-60` (zero shared templates) and `61.7%` on severely degraded smartphone photos (`+16.7` points over `Gemini 3.1 Flash Lite` Cloud API).
-- **Compact GGUF footprint:** `711 MiB` total on disk (`515 MiB` `Q4_K_M` weights + `196 MiB` vision projector), quantized for high digit and amount fidelity on standard CPU.
-- **Permissive open weights:** Standalone commercial use permitted under **Apache-2.0**. Commercial OEM runtime (`klaracase Beleg OCR SDK`) is available below for vendors embedding a native C-ABI / WASM engine with verified accounting checks.
+- **Strong offline OCR accuracy:** `86.7%` booking-ready JSON on unseen third-party `BelegBench-DE-60` (zero shared templates, vs. `68.3%` Mistral OCR Cloud) and `61.7%` JSON / `55.0%` Markdown on severely degraded smartphone photos (`2.1x` LightOnOCR-3, `4.1x` Mistral OCR).
+- **Compact GGUF footprint:** `711 MiB` total on disk (`515 MiB` `Q4_K_M` weights + `196 MiB` vision projector), small enough for a regular notebook, phone, or Raspberry Pi with no GPU required.
+- **Permissive open weights:** Standalone commercial use permitted under **Apache-2.0**. A commercial OEM runtime (`klaracase Beleg OCR SDK`) is described at the bottom for vendors embedding a native C-ABI / WASM engine with verified accounting checks.
 
 <div align="center">
   <img src="assets/benchmark-overview.svg" alt="klaracase Beleg OCR 0.8B benchmark overview on BelegBench-DE-60 and hard smartphone photos" width="100%" />
 </div>
 
-## Quickstart
+## Try It Out
 
-Requires [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (`brew install llama.cpp` on macOS, or prebuilt binaries from GitHub releases).
+No GPU and no cloud API key required. Pick whichever local runtime fits your workflow:
 
-### 1. Download Weights and Prompt
+### Option 1: Desktop App with No Terminal ([LM Studio](https://lmstudio.ai/))
+
+1. Open **LM Studio** (macOS, Windows, or Linux) and search for `klaracase/beleg-ocr-0.8b`.
+2. Download the **`Q4_K_M`** quant (LM Studio automatically downloads the matching `mmproj` vision projector alongside it).
+3. Load the model, set **Temperature** to `0`, drag-and-drop any invoice or receipt photo into the chat, and paste [prompt.txt](prompt.txt) for structured JSON (or the Markdown prompt below).
+
+### Option 2: One-Command Local Browser UI (`llama-server`)
+
+If you have [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (`brew install llama.cpp` on macOS, or prebuilt binaries from GitHub releases), one command downloads both the `Q4_K_M` weights and the `mmproj` vision projector automatically and starts a local drag-and-drop web UI at **`http://localhost:8080`** (plus an OpenAI-compatible `/v1/chat/completions` API):
+
+```bash
+llama-server -hf klaracase/beleg-ocr-0.8b:Q4_K_M --port 8080
+```
+
+### Option 3: Ollama, CLI & Python SDK
+
+<details>
+<summary><strong>Ollama</strong> (via local <code>Modelfile</code>)</summary>
+
+Download both GGUF files first (Ollama's `hf.co` shorthand does not auto-pull separate `mmproj` vision projectors yet):
+
+```bash
+hf download klaracase/beleg-ocr-0.8b \
+  klaracase-beleg-ocr-0.8b-Q4_K_M.gguf \
+  mmproj-klaracase-beleg-ocr-0.8b-F16.gguf \
+  prompt.txt --local-dir .
+```
+
+Create a `Modelfile` in the same folder:
+
+```dockerfile
+FROM ./klaracase-beleg-ocr-0.8b-Q4_K_M.gguf
+FROM ./mmproj-klaracase-beleg-ocr-0.8b-F16.gguf
+PARAMETER temperature 0
+```
+
+Build and run:
+
+```bash
+ollama create beleg-ocr -f Modelfile
+ollama run beleg-ocr "$(cat prompt.txt) ./invoice.png"
+```
+
+</details>
+
+<details>
+<summary><strong>CLI</strong> (<code>llama-mtmd-cli</code>) and <strong>Python</strong> (OpenAI SDK against local <code>llama-server</code>)</summary>
+
+Download weights and prompt:
 
 ```bash
 hf download klaracase/beleg-ocr-0.8b \
@@ -27,7 +75,7 @@ hf download klaracase/beleg-ocr-0.8b \
   --local-dir .
 ```
 
-### 2. Run Locally via CLI (`llama-mtmd-cli`)
+Run a single image from the command line:
 
 ```bash
 llama-mtmd-cli \
@@ -38,17 +86,7 @@ llama-mtmd-cli \
   -p "$(cat prompt.txt)"
 ```
 
-### 3. Local OpenAI-Compatible Server (`llama-server`)
-
-```bash
-llama-server \
-  -m klaracase-beleg-ocr-0.8b-Q4_K_M.gguf \
-  --mmproj mmproj-klaracase-beleg-ocr-0.8b-F16.gguf \
-  --port 8080
-```
-
-<details>
-<summary>Python client snippet (OpenAI SDK against local <code>llama-server</code>)</summary>
+Or call your local `llama-server` from Python:
 
 ```python
 import base64
@@ -122,7 +160,7 @@ Both a language model GGUF and `mmproj-klaracase-beleg-ocr-0.8b-F16.gguf` are re
 
 | File | Quant / Role | File Size | Total w/ mmproj | Recommended For |
 | :--- | :--- | ---: | ---: | :--- |
-| `klaracase-beleg-ocr-0.8b-Q4_K_M.gguf` | Q4_K_M (DeltaNet F16) | 515 MiB | **711 MiB** | **Default** for CPU and edge hosts (all benchmarks below) |
+| `klaracase-beleg-ocr-0.8b-Q4_K_M.gguf` | Q4_K_M (DeltaNet F16) | 515 MiB | **711 MiB** | **Default** for laptops, smartphones, and GPU-free servers (all benchmarks below) |
 | `klaracase-beleg-ocr-0.8b-Q8_0.gguf` | Q8_0 (DeltaNet F16) | 781 MiB | 977 MiB | Maximum weight precision when RAM is abundant |
 | `mmproj-klaracase-beleg-ocr-0.8b-F16.gguf` | Vision projector (F16) | 196 MiB | Required | Required alongside either `Q4_K_M` or `Q8_0` |
 
@@ -137,7 +175,7 @@ sha256sum --ignore-missing -c SHA256SUMS.txt
 
 ## Benchmarks
 
-Every `klaracase` result below was measured locally on standard CPU using the **711 MiB total `Q4_K_M` bundle** (`515 MiB` weights + `196 MiB` vision projector) at `temperature=0.0` (`0.00 EUR/page`, zero cloud calls) with the same deterministic accounting scorer used for cloud baselines.
+Every `klaracase` result below was measured locally with no GPU using the **711 MiB total `Q4_K_M` bundle** (`515 MiB` weights + `196 MiB` vision projector, ~1.5 GB RAM) at `temperature=0.0` (`0.00 EUR/page`, zero cloud calls) with the same deterministic accounting scorer used for cloud baselines.
 
 ### 1. Unseen Third-Party `BelegBench-DE-60` (`keyvan-ai/belegbench`)
 
@@ -200,11 +238,11 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 
 ## Production and Commercial OEM
 
-The Apache-2.0 weights above run standalone for commercial use via `llama.cpp`. For ERP, DMS, scanner, and pre-accounting vendors that embed a zero-server engine directly inside desktop, mobile, server, or browser software, klaracase offers an annual commercial OEM license for **`klaracase Beleg OCR SDK`** (wrapping `klaracase/beleg-ocr-0.8b`):
+The Apache-2.0 weights above run standalone for commercial use via LM Studio, `llama.cpp`, or Ollama. For ERP, DMS, scanner, and pre-accounting vendors that embed a zero-server engine directly inside desktop, mobile, server, or browser software, klaracase offers an annual commercial OEM license for **`klaracase Beleg OCR SDK`** (wrapping `klaracase/beleg-ocr-0.8b`):
 
 | Capability | `klaracase/beleg-ocr-0.8b` (Apache-2.0) | `klaracase/beleg-ocr-0.8b` + OEM SDK |
 | :--- | :--- | :--- |
-| **Execution** | 100% offline CPU (GGUF / `llama.cpp`) | 100% offline CPU or browser (native C-ABI, Rust, WASM) |
+| **Execution** | 100% offline on laptop, phone, or server (GGUF) | 100% offline on desktop, mobile, server, or browser (native C-ABI, Rust, WASM) |
 | **Output** | Strict accounting JSON and clean Markdown | Verified booking-ready JSON with 3-state confidence flags |
 | **Degraded & complex scans** | Strong standalone baseline (`86.7%` BelegBench-DE) | Higher verified booking-ready rate (`93.3%` BelegBench-DE, `83.3%` hard photos) |
 | **E-Rechnung & PDFs** | Image OCR only | Sub-2 ms ZUGFeRD / XRechnung EN 16931 engine + born-digital PDF text grounding |
