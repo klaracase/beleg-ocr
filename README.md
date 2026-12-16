@@ -22,7 +22,7 @@ tags:
 A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and international accounting documents. It turns smartphone photos and scans directly into schema-valid accounting JSON or clean Markdown on an **everyday laptop, modern smartphone, or GPU-free server** (~1.5 GB RAM, zero cloud calls).
 
 - **German and EU accounting focus:** *Eingangsrechnungen*, *Kassenbons* and *Bewirtungsbelege* (including handwritten tips), *Kontoauszüge* with `S`/`H` debit-credit markers, *Lohnabrechnungen*, and automatic abstention (`doc_type: "other"`) on non-booking documents.
-- **Strong offline OCR accuracy:** `86.7%` booking-ready JSON on unseen third-party `BelegBench-DE-60` (zero shared templates, vs. `68.3%` Mistral OCR Cloud) and `61.7%` JSON / `55.0%` Markdown on severely degraded smartphone photos (`2.1x` LightOnOCR-3, `4.1x` Mistral OCR).
+- **Strong offline OCR accuracy:** `86.7%` booking-ready JSON on independent third-party [`BelegBench-DE-60`](https://huggingface.co/datasets/keyvan-ai/belegbench) (zero shared templates, vs. `68.3%` Mistral OCR via OpenRouter API, Dec 2026) and `61.7%` JSON / `55.0%` Markdown on severely degraded smartphone photos (`2.1x` LightOnOCR-3, `4.1x` Mistral OCR).
 - **Compact GGUF footprint:** `711 MiB` total on disk (`515 MiB` `Q4_K_M` weights + `196 MiB` vision projector), small enough for a regular notebook, phone, or Raspberry Pi with no GPU required.
 - **Permissive open weights:** Standalone commercial use permitted under **Apache-2.0**. A commercial OEM runtime (`klaracase Beleg OCR SDK`) is described at the bottom for vendors embedding a native C-ABI / WASM engine with verified accounting checks.
 
@@ -198,9 +198,11 @@ sha256sum --ignore-missing -c SHA256SUMS.txt
 
 Every `klaracase` result below was measured locally with no GPU using the **711 MiB total `Q4_K_M` bundle** (`515 MiB` weights + `196 MiB` vision projector, ~1.5 GB RAM) at `temperature=0.0` (`0.00 EUR/page`, zero cloud calls) with the same deterministic accounting scorer used for cloud baselines.
 
-- **Reproduce these numbers:** Deterministic scorers and the exact `BelegBench-DE-60` row-index manifest (`keyvan-ai/belegbench`, offset `2900+`, 30 clean + 30 degraded German invoices) are included under Apache-2.0 in **[`benchmarks/`](benchmarks/README.md)**.
+- **Independent external benchmark + open German accounting stress suites:** Table 1 uses the external third-party [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) dataset (Apache-2.0, zero shared templates, test offset `2900+`). Tables 2 and 3 evaluate German accounting edge cases absent from general invoice benchmarks (Sparkasse `S`/`H` debit-credit bank statements, handwritten hospitality tips, DATEV payroll slips).
+- **Reproduce these numbers:** Deterministic scorers and the exact `BelegBench-DE-60` row-index manifest are included under Apache-2.0 in **[`benchmarks/`](benchmarks/README.md)**.
+- **Baseline version note:** `Mistral OCR` results were recorded on Dec 2026 via OpenRouter's hosted `file-parser` plugin (`engine: "mistral-ocr"`, `$2.00 / 1,000 pages`; OpenRouter routes to Mistral's live OCR engine without returning a pinned checkpoint ID in responses).
 
-### 1. Unseen Third-Party `BelegBench-DE-60` (`keyvan-ai/belegbench`)
+### 1. Unseen Third-Party `BelegBench-DE-60` (`keyvan-ai/belegbench`, Apache-2.0)
 
 Zero shared templates or renderers with our training corpus (30 clean + 30 degraded German invoices):
 
@@ -208,7 +210,7 @@ Zero shared templates or renderers with our training corpus (30 clean + 30 degra
 | :--- | :--- | ---: | ---: | ---: |
 | **`klaracase/beleg-ocr-0.8b` (JSON)** | **CPU · 711 MiB** | **86.7%** | **93.3% / 80.0%** | **96.7%** |
 | **`klaracase/beleg-ocr-0.8b` (MD)** | **CPU · 711 MiB** | **70.0%** | 76.7% / **63.3%** | **100.0%** |
-| `Mistral OCR` (MD) | Cloud OCR API | 68.3% | 76.7% / 60.0% | **100.0%** |
+| `Mistral OCR` *(OpenRouter API, 12/2026, MD)* | Cloud OCR API | 68.3% | 76.7% / 60.0% | **100.0%** |
 | `PaddleOCR PP-OCRv4` (MD) | CPU · ONNX | 33.3% | 36.7% / 30.0% | 95.0% |
 
 ### 2. Hard Smartphone Photos (60 Severely Degraded Documents)
@@ -220,7 +222,7 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 | **`klaracase/beleg-ocr-0.8b` (Q4)** | **CPU · 711 MiB** | **61.7%** | **55.0%** | **93.9%** |
 | `LightOnOCR-3-0.8B` (base) | Local | 0.0% | 26.7% | 86.6% |
 | `Qwen3.5-2B` (base) | Local | 1.7% | 23.3% | 84.1% |
-| `Mistral OCR` | Cloud OCR API | N/A | 13.3% | 66.5% |
+| `Mistral OCR` *(OpenRouter API, 12/2026)* | Cloud OCR API | N/A | 13.3% | 66.5% |
 | `PaddleOCR PP-OCRv4` | CPU · ONNX | N/A | 0.0% | 71.2% |
 
 <details>
@@ -241,7 +243,7 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 | **`klaracase/beleg-ocr-0.8b` (Q4)** | **55.0%** | **93.9%** | **95.5%** | **95.2%** |
 | `LightOnOCR-3-0.8B` (base) | 26.7% | 86.6% | 95.4% | 90.0% |
 | `Qwen3.5-2B` (base) | 23.3% | 84.1% | 92.4% | 86.9% |
-| `Mistral OCR` (Cloud API) | 13.3% | 66.5% | 57.0% | 72.1% |
+| `Mistral OCR` *(OpenRouter API, 12/2026)* | 13.3% | 66.5% | 57.0% | 72.1% |
 | `PaddleOCR PP-OCRv4` | 0.0% | 71.2% | 68.4% | 27.8% |
 
 **Standard Scans and Phone Photos (60 documents):**
@@ -254,7 +256,7 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 | `LightOnOCR-3-4B` (base) | MD · Local | 91.7% (55/60) | 98.4% | 99.3% |
 | `Qwen3.5-2B` (base) | MD · Local | 85.0% (51/60) | 96.5% | 98.7% |
 | `Infinity-Parser2-Flash` | MD · Local | 80.0% (48/60) | 98.3% | 97.5% |
-| `Mistral OCR` | MD · Cloud API | 75.0% (45/60) | 96.7% | 95.1% |
+| `Mistral OCR` *(OpenRouter API, 12/2026)* | MD · Cloud API | 75.0% (45/60) | 96.7% | 95.1% |
 | `PaddleOCR PP-OCRv4` | MD · CPU | 23.3% (14/60) | 94.6% | 92.1% |
 
 </details>
