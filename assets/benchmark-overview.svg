@@ -1,16 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 392" width="100%" role="img" aria-label="klaracase/beleg-ocr-0.8b benchmark comparison against OCR peers on BelegBench-DE-60 and hard smartphone photos">
-  <rect x="1" y="1" width="858" height="390" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="1" y="1" width="858" height="390" rx="0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="1" y="1" width="858" height="3" fill="#D50303"/>
 
   <!-- Header -->
-  <text x="28" y="34" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f172a">klaracase/beleg-ocr-0.8b: Offline Accuracy vs. OCR Peers</text>
+  <text x="28" y="34" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#111827">klaracase/beleg-ocr-0.8b: Offline Accuracy vs. OCR Peers</text>
   <text x="28" y="54" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#475569">Booking-ready document rate (%) on 711 MiB Q4_K_M + mmproj bundle (runs on laptop or smartphone, no GPU, 0.00 EUR/page)</text>
 
   <!-- Legend -->
   <g transform="translate(28, 70)">
-    <rect x="0" y="0" width="10" height="10" rx="2" fill="#16a34a"/>
-    <text x="15" y="9" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0f172a">klaracase/beleg-ocr-0.8b (Apache-2.0, No GPU)</text>
-    <rect x="292" y="0" width="10" height="10" rx="2" fill="#64748b"/>
-    <text x="307" y="9" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">OCR Peers (Cloud API &amp; Local)</text>
+    <rect x="0" y="0" width="10" height="10" fill="#D50303"/>
+    <text x="15" y="9" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#111827">klaracase/beleg-ocr-0.8b (JSON)</text>
+    <rect x="208" y="0" width="10" height="10" fill="#18181b"/>
+    <text x="223" y="9" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#111827">klaracase/beleg-ocr-0.8b (MD)</text>
+    <rect x="406" y="0" width="10" height="10" fill="#94a3b8"/>
+    <text x="421" y="9" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">OCR Peers (Cloud API &amp; Local)</text>
   </g>
 
   <line x1="28" y1="92" x2="832" y2="92" stroke="#e2e8f0" stroke-width="1"/>
@@ -26,23 +29,23 @@
     <line x1="346" y1="44" x2="346" y2="226" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3,3"/>
 
     <!-- Row 1: Open 0.8B JSON 86.7% -> 150.9 -->
-    <text x="0" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#15803d">beleg-ocr-0.8b (JSON)</text>
-    <rect x="172" y="54" width="150.9" height="22" rx="3" fill="#16a34a"/>
-    <text x="329" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0f172a">86.7%</text>
+    <text x="0" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#D50303">beleg-ocr-0.8b (JSON)</text>
+    <rect x="172" y="57" width="150.9" height="16" fill="#D50303"/>
+    <text x="329" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111827">86.7%</text>
 
     <!-- Row 2: Open 0.8B MD 70.0% -> 121.8 -->
-    <text x="0" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#15803d">beleg-ocr-0.8b (MD)</text>
-    <rect x="172" y="98" width="121.8" height="22" rx="3" fill="#22c55e"/>
-    <text x="300" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0f172a">70.0%</text>
+    <text x="0" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#18181b">beleg-ocr-0.8b (MD)</text>
+    <rect x="172" y="101" width="121.8" height="16" fill="#18181b"/>
+    <text x="300" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111827">70.0%</text>
 
     <!-- Row 3: Mistral OCR 68.3% -> 118.8 -->
-    <text x="0" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Mistral OCR (Cloud)</text>
-    <rect x="172" y="142" width="118.8" height="22" rx="3" fill="#64748b"/>
+    <text x="0" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Mistral OCR (12/26)</text>
+    <rect x="172" y="145" width="118.8" height="16" fill="#94a3b8"/>
     <text x="297" y="157" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">68.3%</text>
 
     <!-- Row 4: PaddleOCR 33.3% -> 57.9 -->
     <text x="0" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">PaddleOCR v4 (CPU)</text>
-    <rect x="172" y="186" width="57.9" height="22" rx="3" fill="#94a3b8"/>
+    <rect x="172" y="189" width="57.9" height="16" fill="#cbd5e1"/>
     <text x="236" y="201" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">33.3%</text>
 
     <text x="172" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">0%</text>
@@ -64,28 +67,28 @@
     <line x1="346" y1="44" x2="346" y2="226" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3,3"/>
 
     <!-- Row 1: Open 0.8B JSON 61.7% -> 107.4 -->
-    <text x="0" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#15803d">beleg-ocr-0.8b (JSON)</text>
-    <rect x="172" y="50" width="107.4" height="20" rx="3" fill="#16a34a"/>
-    <text x="285" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0f172a">61.7%</text>
+    <text x="0" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#D50303">beleg-ocr-0.8b (JSON)</text>
+    <rect x="172" y="53" width="107.4" height="15" fill="#D50303"/>
+    <text x="285" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111827">61.7%</text>
 
     <!-- Row 2: Open 0.8B MD 55.0% -> 95.7 -->
-    <text x="0" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#15803d">beleg-ocr-0.8b (MD)</text>
-    <rect x="172" y="86" width="95.7" height="20" rx="3" fill="#22c55e"/>
-    <text x="274" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#0f172a">55.0%</text>
+    <text x="0" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#18181b">beleg-ocr-0.8b (MD)</text>
+    <rect x="172" y="89" width="95.7" height="15" fill="#18181b"/>
+    <text x="274" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111827">55.0%</text>
 
     <!-- Row 3: LightOnOCR-3-0.8B 26.7% (MD) -> 46.5 -->
     <text x="0" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">LightOnOCR-3 (MD)</text>
-    <rect x="172" y="122" width="46.5" height="20" rx="3" fill="#64748b"/>
+    <rect x="172" y="125" width="46.5" height="15" fill="#94a3b8"/>
     <text x="224" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">26.7%</text>
 
     <!-- Row 4: Qwen3.5-2B 23.3% (MD) -> 40.5 -->
     <text x="0" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Qwen3.5-2B (MD)</text>
-    <rect x="172" y="158" width="40.5" height="20" rx="3" fill="#94a3b8"/>
+    <rect x="172" y="161" width="40.5" height="15" fill="#cbd5e1"/>
     <text x="218" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">23.3%</text>
 
     <!-- Row 5: Mistral OCR 13.3% (MD) -> 23.1 -->
-    <text x="0" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Mistral OCR (Cloud)</text>
-    <rect x="172" y="194" width="23.1" height="20" rx="3" fill="#94a3b8"/>
+    <text x="0" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Mistral OCR (12/26)</text>
+    <rect x="172" y="197" width="23.1" height="15" fill="#cbd5e1"/>
     <text x="201" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#475569">13.3%</text>
 
     <text x="172" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">0%</text>
@@ -95,5 +98,5 @@
 
   <!-- Footer -->
   <line x1="28" y1="360" x2="832" y2="360" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="28" y="378" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#64748b">Deterministic accounting evaluation on 60 docs per suite · 711 MiB Q4_K_M + mmproj, no GPU (temp 0.0, 0.00 EUR/page).</text>
+  <text x="28" y="378" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#64748b">Deterministic accounting evaluation (60 docs/suite) · 711 MiB Q4_K_M + mmproj, no GPU (0.00 EUR/page) · Mistral OCR via OpenRouter API (12/2026).</text>
 </svg>
