@@ -1,0 +1,430 @@
+{
+  "source": "keyvan-ai/belegbench",
+  "config": "de",
+  "split": "test",
+  "offset_start": 2900,
+  "total_docs": 60,
+  "selection_rule": "First 30 non-degraded and first 30 degraded rows in keyvan-ai/belegbench (config=de, split=test) starting at index 2900.",
+  "records": [
+    {
+      "row_index": 2900,
+      "doc_id": "de_02900",
+      "document_type": "small_amount",
+      "layout": "classic_two_col",
+      "degraded": false
+    },
+    {
+      "row_index": 2901,
+      "doc_id": "de_02901",
+      "document_type": "invoice",
+      "layout": "din_letter",
+      "degraded": false
+    },
+    {
+      "row_index": 2902,
+      "doc_id": "de_02902",
+      "document_type": "invoice",
+      "layout": "modern_band",
+      "degraded": false
+    },
+    {
+      "row_index": 2903,
+      "doc_id": "de_02903",
+      "document_type": "invoice",
+      "layout": "modern_band",
+      "degraded": false
+    },
+    {
+      "row_index": 2904,
+      "doc_id": "de_02904",
+      "document_type": "invoice",
+      "layout": "din_letter",
+      "degraded": false
+    },
+    {
+      "row_index": 2905,
+      "doc_id": "de_02905",
+      "document_type": "invoice",
+      "layout": "table_heavy",
+      "degraded": false
+    },
+    {
+      "row_index": 2906,
+      "doc_id": "de_02906",
+      "document_type": "invoice",
+      "layout": "din_letter",
+      "degraded": false
+    },
+    {
+      "row_index": 2908,
+      "doc_id": "de_02908",
+      "document_type": "invoice",
+      "layout": "handwerker_grid",
+      "degraded": false
+    },
+    {
+      "row_index": 2909,
+      "doc_id": "de_02909",
+      "document_type": "invoice",
+      "layout": "minimal_mono",
+      "degraded": false
+    },
+    {
+      "row_index": 2910,
+      "doc_id": "de_02910",
+      "document_type": "invoice",
+      "layout": "minimal_mono",
+      "degraded": false
+    },
+    {
+      "row_index": 2911,
+      "doc_id": "de_02911",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": false
+    },
+    {
+      "row_index": 2912,
+      "doc_id": "de_02912",
+      "document_type": "invoice",
+      "layout": "table_heavy",
+      "degraded": false
+    },
+    {
+      "row_index": 2913,
+      "doc_id": "de_02913",
+      "document_type": "invoice",
+      "layout": "boxed_meta",
+      "degraded": false
+    },
+    {
+      "row_index": 2915,
+      "doc_id": "de_02915",
+      "document_type": "invoice",
+      "layout": "minimal_mono",
+      "degraded": false
+    },
+    {
+      "row_index": 2916,
+      "doc_id": "de_02916",
+      "document_type": "invoice",
+      "layout": "minimal_mono",
+      "degraded": false
+    },
+    {
+      "row_index": 2917,
+      "doc_id": "de_02917",
+      "document_type": "invoice",
+      "layout": "modern_band",
+      "degraded": false
+    },
+    {
+      "row_index": 2918,
+      "doc_id": "de_02918",
+      "document_type": "invoice",
+      "layout": "modern_band",
+      "degraded": false
+    },
+    {
+      "row_index": 2920,
+      "doc_id": "de_02920",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": false
+    },
+    {
+      "row_index": 2923,
+      "doc_id": "de_02923",
+      "document_type": "invoice",
+      "layout": "table_heavy",
+      "degraded": false
+    },
+    {
+      "row_index": 2924,
+      "doc_id": "de_02924",
+      "document_type": "invoice",
+      "layout": "minimal_mono",
+      "degraded": false
+    },
+    {
+      "row_index": 2925,
+      "doc_id": "de_02925",
+      "document_type": "invoice",
+      "layout": "sidebar",
+      "degraded": false
+    },
+    {
+      "row_index": 2927,
+      "doc_id": "de_02927",
+      "document_type": "invoice",
+      "layout": "minimal_mono",
+      "degraded": false
+    },
+    {
+      "row_index": 2928,
+      "doc_id": "de_02928",
+      "document_type": "small_amount",
+      "layout": "receipt_narrow",
+      "degraded": false
+    },
+    {
+      "row_index": 2929,
+      "doc_id": "de_02929",
+      "document_type": "invoice",
+      "layout": "modern_band",
+      "degraded": false
+    },
+    {
+      "row_index": 2930,
+      "doc_id": "de_02930",
+      "document_type": "invoice",
+      "layout": "din_letter",
+      "degraded": false
+    },
+    {
+      "row_index": 2932,
+      "doc_id": "de_02932",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": false
+    },
+    {
+      "row_index": 2933,
+      "doc_id": "de_02933",
+      "document_type": "invoice",
+      "layout": "compact_a5",
+      "degraded": false
+    },
+    {
+      "row_index": 2934,
+      "doc_id": "de_02934",
+      "document_type": "invoice",
+      "layout": "minimal_mono",
+      "degraded": false
+    },
+    {
+      "row_index": 2935,
+      "doc_id": "de_02935",
+      "document_type": "invoice",
+      "layout": "sidebar",
+      "degraded": false
+    },
+    {
+      "row_index": 2937,
+      "doc_id": "de_02937",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": false
+    },
+    {
+      "row_index": 2907,
+      "doc_id": "de_02907",
+      "document_type": "invoice",
+      "layout": "boxed_meta",
+      "degraded": true
+    },
+    {
+      "row_index": 2914,
+      "doc_id": "de_02914",
+      "document_type": "small_amount",
+      "layout": "receipt_compact",
+      "degraded": true
+    },
+    {
+      "row_index": 2919,
+      "doc_id": "de_02919",
+      "document_type": "invoice",
+      "layout": "din_letter",
+      "degraded": true
+    },
+    {
+      "row_index": 2921,
+      "doc_id": "de_02921",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": true
+    },
+    {
+      "row_index": 2922,
+      "doc_id": "de_02922",
+      "document_type": "invoice",
+      "layout": "boxed_meta",
+      "degraded": true
+    },
+    {
+      "row_index": 2926,
+      "doc_id": "de_02926",
+      "document_type": "invoice",
+      "layout": "modern_band",
+      "degraded": true
+    },
+    {
+      "row_index": 2931,
+      "doc_id": "de_02931",
+      "document_type": "invoice",
+      "layout": "handwerker_grid",
+      "degraded": true
+    },
+    {
+      "row_index": 2936,
+      "doc_id": "de_02936",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": true
+    },
+    {
+      "row_index": 2939,
+      "doc_id": "de_02939",
+      "document_type": "invoice",
+      "layout": "handwerker_grid",
+      "degraded": true
+    },
+    {
+      "row_index": 2942,
+      "doc_id": "de_02942",
+      "document_type": "invoice",
+      "layout": "din_letter",
+      "degraded": true
+    },
+    {
+      "row_index": 2944,
+      "doc_id": "de_02944",
+      "document_type": "small_amount",
+      "layout": "classic_two_col",
+      "degraded": true
+    },
+    {
+      "row_index": 2948,
+      "doc_id": "de_02948",
+      "document_type": "invoice",
+      "layout": "din_letter",
+      "degraded": true
+    },
+    {
+      "row_index": 2950,
+      "doc_id": "de_02950",
+      "document_type": "invoice",
+      "layout": "formal_serif",
+      "degraded": true
+    },
+    {
+      "row_index": 2954,
+      "doc_id": "de_02954",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": true
+    },
+    {
+      "row_index": 2958,
+      "doc_id": "de_02958",
+      "document_type": "invoice",
+      "layout": "boxed_meta",
+      "degraded": true
+    },
+    {
+      "row_index": 2969,
+      "doc_id": "de_02969",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": true
+    },
+    {
+      "row_index": 2971,
+      "doc_id": "de_02971",
+      "document_type": "small_amount",
+      "layout": "receipt_compact",
+      "degraded": true
+    },
+    {
+      "row_index": 2976,
+      "doc_id": "de_02976",
+      "document_type": "small_amount",
+      "layout": "receipt_compact",
+      "degraded": true
+    },
+    {
+      "row_index": 2977,
+      "doc_id": "de_02977",
+      "document_type": "invoice",
+      "layout": "din_letter",
+      "degraded": true
+    },
+    {
+      "row_index": 2983,
+      "doc_id": "de_02983",
+      "document_type": "credit_note",
+      "layout": "boxed_meta",
+      "degraded": true
+    },
+    {
+      "row_index": 2992,
+      "doc_id": "de_02992",
+      "document_type": "invoice",
+      "layout": "sidebar",
+      "degraded": true
+    },
+    {
+      "row_index": 2993,
+      "doc_id": "de_02993",
+      "document_type": "invoice",
+      "layout": "table_heavy",
+      "degraded": true
+    },
+    {
+      "row_index": 2995,
+      "doc_id": "de_02995",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": true
+    },
+    {
+      "row_index": 2998,
+      "doc_id": "de_02998",
+      "document_type": "invoice",
+      "layout": "din_letter",
+      "degraded": true
+    },
+    {
+      "row_index": 3000,
+      "doc_id": "de_03000",
+      "document_type": "invoice",
+      "layout": "boxed_meta",
+      "degraded": true
+    },
+    {
+      "row_index": 3004,
+      "doc_id": "de_03004",
+      "document_type": "invoice",
+      "layout": "handwerker_grid",
+      "degraded": true
+    },
+    {
+      "row_index": 3009,
+      "doc_id": "de_03009",
+      "document_type": "invoice",
+      "layout": "handwerker_grid",
+      "degraded": true
+    },
+    {
+      "row_index": 3015,
+      "doc_id": "de_03015",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": true
+    },
+    {
+      "row_index": 3018,
+      "doc_id": "de_03018",
+      "document_type": "invoice",
+      "layout": "boxed_meta",
+      "degraded": true
+    },
+    {
+      "row_index": 3022,
+      "doc_id": "de_03022",
+      "document_type": "invoice",
+      "layout": "classic_two_col",
+      "degraded": true
+    }
+  ]
+}

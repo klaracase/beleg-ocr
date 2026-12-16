@@ -1,6 +1,23 @@
+---
+license: apache-2.0
+language:
+  - de
+  - en
+pipeline_tag: image-text-to-text
+base_model: lightonai/LightOnOCR-3-0.8B
+tags:
+  - ocr
+  - document-ocr
+  - accounting
+  - german
+  - gguf
+  - vision-language
+  - llama-cpp
+---
+
 # klaracase Beleg OCR 0.8B
 
-**[Try It Out](#try-it-out)** | **[Model Files](#model-files)** | **[Benchmarks](#benchmarks)** | **[JSON Schema](schema.py)** | **[Commercial OEM SDK](#production-and-commercial-oem)** | **[License](LICENSE)**
+**[Browser Demo](https://demo.klaracase.de/ocr)** | **[Try It Out](#try-it-out)** | **[Model Files](#model-files)** | **[Benchmarks](#benchmarks)** | **[JSON Schema](schema.py)** | **[Commercial OEM SDK](#production-and-commercial-oem)** | **[License](LICENSE)**
 
 A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and international accounting documents. It turns smartphone photos and scans directly into schema-valid accounting JSON or clean Markdown on an **everyday laptop, modern smartphone, or GPU-free server** (~1.5 GB RAM, zero cloud calls).
 
@@ -16,6 +33,10 @@ A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and
 ## Try It Out
 
 No GPU and no cloud API key required. Pick whichever local runtime fits your workflow:
+
+### Option 0: Try It Directly in Your Browser (Zero Install, 100% Local)
+
+Open **[demo.klaracase.de/ocr](https://demo.klaracase.de/ocr)** ([English](https://demo.klaracase.de/en/ocr)) to run `klaracase/beleg-ocr-0.8b` (`711 MiB` GGUF) completely offline inside your browser via WebAssembly and local OPFS storage (zero uploads, installable MIT-licensed PWA). Browser WebAssembly is a sandboxed preview (expect ~30 seconds to a few minutes per page depending on device); native `llama.cpp` or GPU server runtimes below drop latency to sub-second.
 
 ### Option 1: Desktop App with No Terminal ([LM Studio](https://lmstudio.ai/))
 
@@ -177,6 +198,8 @@ sha256sum --ignore-missing -c SHA256SUMS.txt
 
 Every `klaracase` result below was measured locally with no GPU using the **711 MiB total `Q4_K_M` bundle** (`515 MiB` weights + `196 MiB` vision projector, ~1.5 GB RAM) at `temperature=0.0` (`0.00 EUR/page`, zero cloud calls) with the same deterministic accounting scorer used for cloud baselines.
 
+- **Reproduce these numbers:** Deterministic scorers and the exact `BelegBench-DE-60` row-index manifest (`keyvan-ai/belegbench`, offset `2900+`, 30 clean + 30 degraded German invoices) are included under Apache-2.0 in **[`benchmarks/`](benchmarks/README.md)**.
+
 ### 1. Unseen Third-Party `BelegBench-DE-60` (`keyvan-ai/belegbench`)
 
 Zero shared templates or renderers with our training corpus (30 clean + 30 degraded German invoices):
@@ -259,7 +282,7 @@ For OEM evaluation libraries (Linux, macOS, Windows C-ABI, Rust, WASM), benchmar
 
 ## License and Attribution
 
-- **License:** Model weights, prompt specification, and schema files in this repository are licensed under **Apache-2.0** ([LICENSE](LICENSE)).
+- **License:** Model weights, prompt specification, JSON schema, and benchmark scripts in this repository are licensed under **Apache-2.0** ([LICENSE](LICENSE)).
 - **Base model:** Fine-tuned from [`lightonai/LightOnOCR-3-0.8B`](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) (Apache-2.0).
 
 ## Citation
