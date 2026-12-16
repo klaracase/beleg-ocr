@@ -27,7 +27,7 @@ A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and
 - **Permissive open weights:** Standalone commercial use permitted under **Apache-2.0**. A commercial OEM runtime (`klaracase Beleg OCR SDK`) is described at the bottom for vendors embedding a native C-ABI / WASM engine with verified accounting checks.
 
 <div align="center">
-  <img src="assets/benchmark-overview.svg" alt="klaracase Beleg OCR 0.8B benchmark overview on BelegBench-DE-60 and hard smartphone photos" width="100%" />
+  <img src="assets/benchmark-overview.png" alt="klaracase Beleg OCR 0.8B benchmark overview on BelegBench-DE-60 and hard smartphone photos" width="100%" />
 </div>
 
 ## Try It Out
