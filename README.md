@@ -22,7 +22,7 @@ tags:
 A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and international accounting documents. It turns smartphone photos and scans directly into schema-valid accounting JSON or clean Markdown on an **everyday laptop, modern smartphone, or GPU-free server** (~1.5 GB RAM, zero cloud calls).
 
 - **German and EU accounting focus:** *Eingangsrechnungen*, *Kassenbons* and *Bewirtungsbelege* (including handwritten tips), *Kontoauszüge* with `S`/`H` debit-credit markers, *Lohnabrechnungen*, and automatic abstention (`doc_type: "other"`) on non-booking documents.
-- **Strong offline OCR accuracy:** `86.7%` booking-ready JSON on independent third-party [`BelegBench-DE-60`](https://huggingface.co/datasets/keyvan-ai/belegbench) (zero shared templates, vs. `68.3%` Mistral OCR via OpenRouter API, Dec 2026) and `61.7%` JSON / `55.0%` Markdown on severely degraded smartphone photos (`2.1x` LightOnOCR-3, `4.1x` Mistral OCR).
+- **Strong offline OCR accuracy:** `86.7%` (`52/60`) booking-ready JSON on the held-out split (`DE rows 2900–2959`, 0 overlapping documents) of [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0, vs. `68.3%` Mistral OCR general-purpose cloud baseline via OpenRouter API, Dec 2026) and `61.7%` JSON / `55.0%` Markdown on severely degraded smartphone photos (`2.1x` LightOnOCR-3, `4.1x` Mistral OCR).
 - **Compact GGUF footprint:** `711 MiB` total on disk (`515 MiB` `Q4_K_M` weights + `196 MiB` vision projector), small enough for a regular notebook, phone, or Raspberry Pi with no GPU required.
 - **Permissive open weights:** Standalone commercial use permitted under **Apache-2.0**. A commercial OEM runtime (`klaracase Beleg OCR SDK`) is described at the bottom for vendors embedding a native C-ABI / WASM engine with verified accounting checks.
 
@@ -139,10 +139,10 @@ print(resp.choices[0].message.content)
 
 ### Paperless-ngx Integration
 
-Run `klaracase/beleg-ocr-0.8b` completely offline inside your self-hosted **Paperless-ngx** stack (no GPU, no cloud uploads, `0.00 EUR/page`) using the drop-in Docker Compose override, native `PAPERLESS_POST_CONSUME_SCRIPT` hook, and backfill CLI in **[`klaracase/examples/paperless-ngx-beleg-ocr`](https://github.com/klaracase/examples/tree/main/paperless-ngx-beleg-ocr)**:
+Run `klaracase/beleg-ocr-0.8b` 100% offline inside your self-hosted **Paperless-ngx** stack (full data sovereignty, zero cloud uploads, CPU-only, `0.00 EUR/page`) using the dedicated MIT repository **[`klaracase/paperless-beleg-ocr`](https://github.com/klaracase/paperless-beleg-ocr)** and multi-arch GHCR container **`ghcr.io/klaracase/paperless-beleg-ocr`** (`linux/amd64`, `linux/arm64`):
 
-- Auto-extracts German invoices, Sparkasse `S`/`H` bank statements, hospitality receipts (*Bewirtungsbelege*), and DATEV payroll slips into native Paperless dates, correspondents, document types, monetary/string custom fields (`Bruttobetrag`, `Nettobetrag`, `MwSt-Betrag`, `Rechnungsnummer`, `IBAN`, `USt-IdNr.`), tags (`beleg-ocr:verified` / `beleg-ocr:check`), and structured notes.
-- Works out of the box with the official `ghcr.io/paperless-ngx/paperless-ngx` image and `ghcr.io/ggml-org/llama.cpp:server` (zero `pip install` inside Paperless, idempotent, non-destructive by default, plus `--dry-run` backfill mode).
+- **Zero-clone install:** Drop [`docker-compose.override.yml`](https://github.com/klaracase/paperless-beleg-ocr/blob/main/docker-compose.override.yml) next to your Paperless-ngx Compose file, set `PAPERLESS_TOKEN`, and run `docker compose up -d`. The init container populates the stdlib-only hook volume automatically (zero `git clone`, zero `pip install` inside Paperless), and the same image doubles as a `--backfill` CLI.
+- Auto-extracts German invoices, Sparkasse `S`/`H` bank statements, hospitality receipts (*Bewirtungsbelege*), and DATEV payroll slips into native Paperless dates, correspondents, document types, monetary/string custom fields (`Bruttobetrag`, `Nettobetrag`, `MwSt-Betrag`, `Rechnungsnummer`, `IBAN`, `USt-IdNr.`), tags (`beleg-ocr:verified` / `beleg-ocr:check`), and structured notes (idempotent, non-destructive by default, plus `--dry-run` backfill and a 2-minute `docker-compose.demo.yml` sandbox).
 
 ### Prompt Modes
 
