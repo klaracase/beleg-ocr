@@ -206,13 +206,13 @@ sha256sum --ignore-missing -c SHA256SUMS.txt
 
 Every `klaracase` result below was measured locally with no GPU using the **711 MiB total `Q4_K_M` bundle** (`515 MiB` weights + `196 MiB` vision projector, ~1.5 GB RAM) at `temperature=0.0` (`0.00 EUR/page`, zero cloud calls) with the same deterministic accounting scorer used for cloud baselines.
 
-- **Independent external benchmark + open German accounting stress suites:** Table 1 uses the external third-party [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) dataset (Apache-2.0, zero shared templates, test offset `2900+`). Tables 2 and 3 evaluate German accounting edge cases absent from general invoice benchmarks (Sparkasse `S`/`H` debit-credit bank statements, handwritten hospitality tips, DATEV payroll slips).
+- **External public benchmark + open German accounting stress suites:** Table 1 uses the held-out test split (`DE rows 2900–2959`, 0 overlapping documents with training) of [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0; training used disjoint `DE rows 0–549` and `AT rows 0–99`). Tables 2 and 3 evaluate German accounting edge cases absent from general invoice benchmarks (Sparkasse `S`/`H` debit-credit bank statements, handwritten hospitality tips, DATEV payroll slips).
 - **Reproduce these numbers:** Deterministic scorers and the exact `BelegBench-DE-60` row-index manifest are included under Apache-2.0 in **[`benchmarks/`](benchmarks/README.md)**.
-- **Baseline version note:** `Mistral OCR` results were recorded on Dec 2026 via OpenRouter's hosted `file-parser` plugin (`engine: "mistral-ocr"`, `$2.00 / 1,000 pages`; OpenRouter routes to Mistral's live OCR engine without returning a pinned checkpoint ID in responses).
+- **Baseline version note:** `Mistral OCR` is a general-purpose cloud OCR baseline recorded on Dec 2026 via OpenRouter's hosted `file-parser` plugin (`engine: "mistral-ocr"`, `$2.00 / 1,000 pages`; OpenRouter routes to Mistral's live OCR engine without returning a pinned checkpoint ID in responses).
 
-### 1. Unseen Third-Party `BelegBench-DE-60` (`keyvan-ai/belegbench`, Apache-2.0)
+### 1. Held-Out `BelegBench-DE-60` (`keyvan-ai/belegbench`, Apache-2.0)
 
-Zero shared templates or renderers with our training corpus (30 clean + 30 degraded German invoices):
+Disjoint held-out test split (`DE rows 2900–2959`, 0 overlapping documents with training: 30 clean + 30 degraded German invoices):
 
 | Model | Runtime | Booking-Ready | Clean / Degraded | Exact Total |
 | :--- | :--- | ---: | ---: | ---: |
@@ -277,8 +277,8 @@ The Apache-2.0 weights above run standalone for commercial use via LM Studio, `l
 | :--- | :--- | :--- |
 | **Execution** | 100% offline on laptop, phone, or server (GGUF) | 100% offline on desktop, mobile, server, or browser (native C-ABI, Rust, WASM) |
 | **Output** | Strict accounting JSON and clean Markdown | Verified booking-ready JSON with 3-state confidence flags |
-| **Degraded & complex scans** | Strong standalone baseline (`86.7%` BelegBench-DE) | Higher verified booking-ready rate (`93.3%` BelegBench-DE, `83.3%` hard photos) |
-| **E-Rechnung & PDFs** | Image OCR only | Sub-2 ms ZUGFeRD / XRechnung EN 16931 engine + born-digital PDF text grounding |
+| **Degraded & complex scans** | Strong standalone baseline (`52/60` = `86.7%` BelegBench-DE-60) | Higher verified rate (`56/60` = `93.3%` BelegBench-DE-60, `0` errors across `41` green-routed docs / `68.3%` green share; `50/60` = `83.3%` hard photos) |
+| **E-Rechnung & PDFs** | Image OCR only | Sub-2 ms ZUGFeRD / XRechnung screening (8 core EN 16931 rules + XML-vs-PDF consistency check) + born-digital PDF text grounding |
 | **Accounting validation** | Bring your own post-processing | Deterministic VAT arithmetic, Mod-97 IBAN, tip, and GoBD / DATEV checks |
 | **Packaging & support** | Self-managed weights, community support | Embeddable library without daemons, white-label OEM rights, updates, SLA |
 
@@ -290,10 +290,16 @@ For OEM evaluation libraries (Linux, macOS, Windows C-ABI, Rust, WASM), benchmar
 - **Per-page image input (multi-page PDFs via pipeline):** Like all VLM OCR models, the model processes one rendered page image per call (`>= 150 DPI` recommended via `pypdfium2` or `pdftoppm`). For Markdown OCR, concatenate page outputs; for multi-page accounting JSON (line-item or bank-statement merging and cross-page total reconciliation), merge pages in your pipeline or use the OEM SDK.
 - **Not tax or legal advice:** Always reconcile extracted totals against your accounting rules before booking.
 
-## License and Attribution
+## License, Training Data Provenance, and Attribution
 
 - **License:** Model weights, prompt specification, JSON schema, and benchmark scripts in this repository are licensed under **Apache-2.0** ([LICENSE](LICENSE)).
 - **Base model:** Fine-tuned from [`lightonai/LightOnOCR-3-0.8B`](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) (Apache-2.0).
+- **Training data provenance (100% open-licensed or synthetic; zero customer/private documents; zero third-party frontier-LLM distillation):**
+  - klaracase synthetic German accounting generator (invoices, Sparkasse/Volksbank `S`/`H` bank statements, hospitality receipts, DATEV payroll slips, and abstention negatives; owned 100% by SPARQ VENTURES UG).
+  - [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0; disjoint train slice `DE rows 0–549` and `AT rows 0–99`; held-out evaluation starts at `DE row 2900`).
+  - [`sinabis-group/sinabis-1k-synthetic-zugferd-xrechnung`](https://huggingface.co/datasets/sinabis-group/sinabis-1k-synthetic-zugferd-xrechnung) (CC-BY-4.0; synthetic ZUGFeRD/XRechnung PDF/A-3b invoices).
+  - [`naver-clova-ix/cord-v2`](https://huggingface.co/datasets/naver-clova-ix/cord-v2) (CC-BY-4.0; train split receipts for real-world camera sensor / paper crumple generalization).
+  - Markdown replay rows were generated solely via base-model self-distillation from `lightonai/LightOnOCR-3-0.8B` (Apache-2.0).
 
 ## Citation
 
