@@ -136,6 +136,13 @@ print(resp.choices[0].message.content)
 
 </details>
 
+### Paperless-ngx Integration
+
+Run `klaracase/beleg-ocr-0.8b` completely offline inside your self-hosted **Paperless-ngx** stack (no GPU, no cloud uploads, `0.00 EUR/page`) using the drop-in Docker Compose override, native `PAPERLESS_POST_CONSUME_SCRIPT` hook, and backfill CLI in **[`klaracase/examples/paperless-ngx-beleg-ocr`](https://github.com/klaracase/examples/tree/main/paperless-ngx-beleg-ocr)**:
+
+- Auto-extracts German invoices, Sparkasse `S`/`H` bank statements, hospitality receipts (*Bewirtungsbelege*), and DATEV payroll slips into native Paperless dates, correspondents, document types, monetary/string custom fields (`Bruttobetrag`, `Nettobetrag`, `MwSt-Betrag`, `Rechnungsnummer`, `IBAN`, `USt-IdNr.`), tags (`beleg-ocr:verified` / `beleg-ocr:check`), and structured notes.
+- Works out of the box with the official `ghcr.io/paperless-ngx/paperless-ngx` image and `ghcr.io/ggml-org/llama.cpp:server` (zero `pip install` inside Paperless, idempotent, non-destructive by default, plus `--dry-run` backfill mode).
+
 ### Prompt Modes
 
 - **Structured Accounting JSON:** Pass [prompt.txt](prompt.txt) to extract one strict JSON object matching [schema.py](schema.py) (`rechnung`, `kontoauszug`, `kassenbon`, `lohnabrechnung`, or `other`), with exact integer minor currency units (`*_cents`), normalized `DD.MM.YYYY` dates, and uppercase IBANs.
