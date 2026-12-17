@@ -49,7 +49,7 @@ Open **[demo.klaracase.de/ocr](https://demo.klaracase.de/ocr)** ([English](https
 If you have [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (`brew install llama.cpp` on macOS, or prebuilt binaries from GitHub releases), one command downloads both the `Q4_K_M` weights and the `mmproj` vision projector automatically and starts a local drag-and-drop web UI at **`http://localhost:8080`** (plus an OpenAI-compatible `/v1/chat/completions` API):
 
 ```bash
-llama-server -hf klaracase/beleg-ocr-0.8b:Q4_K_M --port 8080
+llama-server -hf klaracase/beleg-ocr-0.8b:Q4_K_M --port 8080 --reasoning-budget 0
 ```
 
 ### Option 3: Ollama, CLI & Python SDK
@@ -121,6 +121,7 @@ client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="local")
 resp = client.chat.completions.create(
     model="beleg-ocr-0.8b",
     temperature=0.0,
+    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
     messages=[
         {
             "role": "user",
