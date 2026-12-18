@@ -22,7 +22,7 @@ tags:
 A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and international accounting documents. It turns smartphone photos and scans directly into schema-valid accounting JSON or clean Markdown on an **everyday laptop, modern smartphone, or GPU-free server** (~1.5 GB RAM, zero cloud calls).
 
 - **German and EU accounting focus:** *Eingangsrechnungen*, *Kassenbons* and *Bewirtungsbelege* (including handwritten tips), *Kontoauszüge* with `S`/`H` debit-credit markers, *Lohnabrechnungen*, and automatic abstention (`doc_type: "other"`) on non-booking documents.
-- **Strong offline OCR accuracy:** `86.7%` (`52/60`) booking-ready JSON on the held-out split (60 invoices, `de_02900` to `de_03022`, 0 overlapping documents) of [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0, vs. `68.3%` Mistral OCR general-purpose cloud baseline via OpenRouter API, Dec 2026; the cloud model Gemini 3.1 Flash Lite reaches `96.7%`) and `61.7%` JSON / `55.0%` Markdown on severely degraded simulated phone photos from our own synthetic test (`2.1x` LightOnOCR-3, `4.1x` Mistral OCR).
+- **Strong offline OCR accuracy:** `86.7%` (`52/60`) booking-ready JSON on the held-out split (60 invoices, `de_02900` to `de_03022`, 0 overlapping documents) of [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0, vs. `66.7%` steelmanned `PaddleOCR-VL-1.8` on L4 BF16 and `68.3%` Mistral OCR via OpenRouter API, Dec 2026; the cloud LLM Gemini 3.1 Flash Lite reaches `96.7%`) and `61.7%` JSON / `55.0%` Markdown on severely degraded simulated phone photos from our own synthetic test (`1.85x` JSON / `1.65x` MD vs. steelmanned `PaddleOCR-VL-1.8`, `2.1x` LightOnOCR-3, `4.1x` Mistral OCR).
 - **Compact GGUF footprint:** `711 MiB` total on disk (`515 MiB` `Q4_K_M` weights + `196 MiB` vision projector), small enough for a regular notebook, phone, or Raspberry Pi with no GPU required.
 - **Permissive open weights:** Standalone commercial use permitted under **Apache-2.0**. A commercial OEM runtime (`klaracase Beleg OCR SDK`) is described at the bottom for vendors embedding a native C-ABI / WASM engine with verified accounting checks.
 
@@ -208,7 +208,7 @@ Every `klaracase` result below was measured locally on an AMD Ryzen 9 7940HS, us
 
 - **External public benchmark + open German accounting stress suites:** Table 1 uses the held-out test split (60 invoices, `de_02900` to `de_03022`, 0 overlapping documents with training) of [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0; training used disjoint `DE rows 0–549` and `AT rows 0–99`). Tables 2 and 3 use our own synthetic test documents and evaluate German accounting edge cases absent from general invoice benchmarks (Sparkasse `S`/`H` debit-credit bank statements, handwritten hospitality tips, DATEV payroll slips).
 - **Reproduce these numbers:** Deterministic scorers and the exact `BelegBench-DE-60` row-index manifest are included under Apache-2.0 in **[`benchmarks/`](benchmarks/README.md)**.
-- **Baseline version note:** `Mistral OCR` is a general-purpose cloud OCR baseline recorded on Dec 2026 via OpenRouter's hosted `file-parser` plugin (`engine: "mistral-ocr"`, `$2.00 / 1,000 pages`; OpenRouter routes to Mistral's live OCR engine without returning a pinned checkpoint ID in responses). `Gemini 3.1 Flash Lite` is a general-purpose cloud model (`google/gemini-3.1-flash-lite`), recorded in Dec 2026 via the OpenRouter API on the same documents with the same scorer.
+- **Baseline version note:** `Mistral OCR` is a general-purpose cloud OCR baseline recorded on Dec 2026 via OpenRouter's hosted `file-parser` plugin (`engine: "mistral-ocr"`, `$2.00 / 1,000 pages`; OpenRouter routes to Mistral's live OCR engine without returning a pinned checkpoint ID in responses). `Gemini 3.1 Flash Lite` is a general-purpose cloud model (`google/gemini-3.1-flash-lite`), recorded in Dec 2026 via the OpenRouter API on the same documents with the same scorer. `PaddleOCR-VL-1.8` (`PaddlePaddle/PaddleOCR-VL-1.8` `0.9B` @ `7ce6ff8e4a` + `PP-DocLayoutV4` @ `d77d298618`, Apache-2.0, `1.97 GiB` BF16) was evaluated on an NVIDIA L4 GPU (`vllm 0.19.0` + `paddleocr 3.8.0`). Because `paddlex 3.8.0` defaults to `markdown_ignore_labels: [header, header_image, footer, footer_image]` (silently stripping German § 14 UStG invoice footers such as IBAN and USt-IdNr., dropping out-of-the-box scores to `26.7%` / `11.7%` / `21.7%`), all headline rows below report the **steelmanned** 2-stage setup (`markdown_ignore_labels=[]`, `use_layout_deform=True`, seal + image-block OCR enabled).
 
 ### 1. Held-Out `BelegBench-DE-60` (`keyvan-ai/belegbench`, Apache-2.0)
 
@@ -220,11 +220,12 @@ Disjoint held-out test split (`de_02900` to `de_03022`, 0 overlapping documents 
 | `Gemini 3.1 Flash Lite` *(OpenRouter API, 12/2026, JSON)* | Cloud LLM API | **96.7%** | **100.0% / 93.3%** | **98.3%** |
 | **`klaracase/beleg-ocr-0.8b` (MD)** | **Local · 711 MiB** | 70.0% | 76.7% / 63.3% | **100.0%** |
 | `Gemini 3.1 Flash Lite` *(OpenRouter API, 12/2026, MD)* | Cloud LLM API | **81.7%** | **83.3% / 80.0%** | **100.0%** |
-| `LightOnOCR-3-0.8B` (base, MD) | Local | 75.0% | 80.0% / 70.0% | **100.0%** |
+| `LightOnOCR-3-0.8B` (base, MD) | Local / GPU | 75.0% | 80.0% / 70.0% | **100.0%** |
 | `Mistral OCR` *(OpenRouter API, 12/2026, MD)* | Cloud OCR API | 68.3% | 76.7% / 60.0% | **100.0%** |
+| `PaddleOCR-VL-1.8` *(steelmanned 2-stage, MD)* | L4 GPU · BF16 `1.97 GiB` | 66.7% | 80.0% / 53.3% | 88.3% |
 | `PaddleOCR PP-OCRv4` (MD) | CPU · ONNX | 33.3% | 36.7% / 30.0% | 95.0% |
 
-Bold marks the best result per output mode. On these invoices, Gemini 3.1 Flash Lite in the cloud is more accurate than this model, and the base model transcribes plain Markdown slightly better than our fine-tune (`75.0%` vs. `70.0%`). What the fine-tuning adds is finished accounting fields as strict JSON (see Table 2, where the base model scores `0.0%` in JSON mode).
+Bold marks the best result per output mode. On these invoices, Gemini 3.1 Flash Lite in the cloud is more accurate than this model, and the base model transcribes plain Markdown slightly better than our fine-tune (`75.0%` vs. `70.0%`). What the fine-tuning adds is finished accounting fields as strict JSON (`86.7%` vs. `0.0%` JSON for both `LightOnOCR-3-0.8B` base and `PaddleOCR-VL-1.8`, and `p = 0.0018` exact McNemar vs. steelmanned `PaddleOCR-VL-1.8` MD; 1-stage `PaddleOCR-VL-1.8` `"OCR:"` scores `68.3%` with `88.3%` exact total, while out-of-the-box 2-stage with default header/footer stripping scores `26.7%`).
 
 ### 2. Simulated Phone Photos (60 Severely Degraded Documents, Our Own Synthetic Test)
 
@@ -234,12 +235,13 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 | :--- | :--- | ---: | ---: | ---: |
 | **`klaracase/beleg-ocr-0.8b` (Q4)** | **Local · 711 MiB** | **61.7%** | 55.0% | **93.9%** |
 | `Gemini 3.1 Flash Lite` *(OpenRouter API, 12/2026)* | Cloud LLM API | 45.0% | **60.0%** | 93.5% |
-| `LightOnOCR-3-0.8B` (base) | Local | 0.0% | 26.7% | 86.6% |
-| `Qwen3.5-2B` (base) | Local | 1.7% | 23.3% | 84.1% |
+| `PaddleOCR-VL-1.8` *(steelmanned 2-stage)* | L4 GPU · BF16 `1.97 GiB` | 0.0% | 33.3% | 88.6% |
+| `LightOnOCR-3-0.8B` (base) | GPU · BF16 | 0.0% | 26.7% | 86.6% |
+| `Qwen3.5-2B` (base) | GPU · BF16 | 1.7% | 23.3% | 84.1% |
 | `Mistral OCR` *(OpenRouter API, 12/2026)* | Cloud OCR API | N/A | 13.3% | 66.5% |
 | `PaddleOCR PP-OCRv4` | CPU · ONNX | N/A | 0.0% | 71.2% |
 
-With 60 documents, the JSON lead over Gemini 3.1 Flash Lite (37 vs. 27 booking-ready) is not statistically significant (exact McNemar test, p = 0.064).
+With 60 documents, the JSON lead over Gemini 3.1 Flash Lite (37 vs. 27 booking-ready) is not statistically significant (exact McNemar `p = 0.064`). Against steelmanned `PaddleOCR-VL-1.8` on L4 BF16, `klaracase/beleg-ocr-0.8b` wins significantly in both JSON (`61.7%` vs. `33.3%`, exact McNemar `p = 0.0015`) and Markdown (`55.0%` vs. `33.3%`, `p = 0.0146`); out-of-the-box `PaddleOCR-VL-1.8` scores `11.7%` with `use_layout_deform=True` (`8.3%` without) and `1.7%` in 1-stage `"OCR:"` mode.
 
 <details>
 <summary>Full metric breakdown: Simulated Phone Photos (strict JSON &amp; Markdown) + Standard Scans (60 docs)</summary>
@@ -252,6 +254,7 @@ With 60 documents, the JSON lead over Gemini 3.1 Flash Lite (37 vs. 27 booking-r
 | `Gemini 3.1 Flash Lite` *(OpenRouter API, 12/2026)* | 45.0% | **100.0%** | 61.7% | 86.7% | 13.3% | 6.7% |
 | `Qwen3.5-2B` (base) | 1.7% | 31.7% | 1.7% | 11.7% | 0.0% | 0.0% |
 | `LightOnOCR-3-0.8B` (base) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| `PaddleOCR-VL-1.8` *(1-stage `prompt.txt`, L4 BF16)* | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 
 **Simulated Phone Photos, Clean Markdown (60 documents):**
 
@@ -259,6 +262,7 @@ With 60 documents, the JSON lead over Gemini 3.1 Flash Lite (37 vs. 27 booking-r
 | :--- | ---: | ---: | ---: | ---: |
 | **`klaracase/beleg-ocr-0.8b` (Q4)** | 55.0% | **93.9%** | 95.5% | 95.2% |
 | `Gemini 3.1 Flash Lite` *(OpenRouter API, 12/2026)* | **60.0%** | 93.5% | **96.6%** | **97.5%** |
+| `PaddleOCR-VL-1.8` *(steelmanned 2-stage, L4 BF16)* | 33.3% | 88.6% | 86.3% | 87.6% |
 | `LightOnOCR-3-0.8B` (base) | 26.7% | 86.6% | 95.4% | 90.0% |
 | `Qwen3.5-2B` (base) | 23.3% | 84.1% | 92.4% | 86.9% |
 | `Mistral OCR` *(OpenRouter API, 12/2026)* | 13.3% | 66.5% | 57.0% | 72.1% |
@@ -270,12 +274,15 @@ With 60 documents, the JSON lead over Gemini 3.1 Flash Lite (37 vs. 27 booking-r
 | :--- | :--- | ---: | ---: | ---: |
 | **`klaracase/beleg-ocr-0.8b` (Q4)** | **MD · Local** | **100.0% (60/60)** | **100.0%** | **100.0%** |
 | **`klaracase/beleg-ocr-0.8b` (Q4)** | **JSON · Local** | **98.3% (59/60)** | **100.0%** | **100.0%** |
-| `LightOnOCR-3-0.8B` (base) | MD · Local | 98.3% (59/60) | 99.8% | 100.0% |
-| `LightOnOCR-3-4B` (base) | MD · Local | 91.7% (55/60) | 98.4% | 99.3% |
-| `Qwen3.5-2B` (base) | MD · Local | 85.0% (51/60) | 96.5% | 98.7% |
-| `Infinity-Parser2-Flash` | MD · Local | 80.0% (48/60) | 98.3% | 97.5% |
+| `LightOnOCR-3-0.8B` (base) | MD · GPU BF16 | 98.3% (59/60) | 99.8% | 100.0% |
+| `LightOnOCR-3-4B` (base) | MD · GPU BF16 | 91.7% (55/60) | 98.4% | 99.3% |
+| `Qwen3.5-2B` (base) | MD · GPU BF16 | 85.0% (51/60) | 96.5% | 98.7% |
+| `Infinity-Parser2-Flash` | MD · GPU BF16 | 80.0% (48/60) | 98.3% | 97.5% |
+| `PaddleOCR-VL-1.8` *(steelmanned 2-stage)* | MD · L4 BF16 | 78.3% (47/60) | 96.8% | 88.8% |
 | `Mistral OCR` *(OpenRouter API, 12/2026)* | MD · Cloud API | 75.0% (45/60) | 96.7% | 95.1% |
 | `PaddleOCR PP-OCRv4` | MD · CPU | 23.3% (14/60) | 94.6% | 92.1% |
+
+On standard scans, `klaracase/beleg-ocr-0.8b` (MD `100.0%`) beats steelmanned `PaddleOCR-VL-1.8` (`78.3%`, exact McNemar `p = 0.00024`; default out-of-the-box `PaddleOCR-VL-1.8` scores `21.7%` and 1-stage `"OCR:"` scores `16.7%`).
 
 </details>
 
