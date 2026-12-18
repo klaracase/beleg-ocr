@@ -225,7 +225,7 @@ Disjoint held-out test split (`de_02900` to `de_03022`, 0 overlapping documents 
 | `PaddleOCR-VL-1.8` *(steelmanned 2-stage, MD)* | L4 GPU · BF16 `1.97 GiB` | 66.7% | 80.0% / 53.3% | 88.3% |
 | `PaddleOCR PP-OCRv4` (MD) | CPU · ONNX | 33.3% | 36.7% / 30.0% | 95.0% |
 
-Bold marks the best result per output mode. On these invoices, Gemini 3.1 Flash Lite in the cloud is more accurate than this model, and the base model transcribes plain Markdown slightly better than our fine-tune (`75.0%` vs. `70.0%`). What the fine-tuning adds is finished accounting fields as strict JSON (`86.7%` vs. `0.0%` JSON for both `LightOnOCR-3-0.8B` base and `PaddleOCR-VL-1.8`, and `p = 0.0018` exact McNemar vs. steelmanned `PaddleOCR-VL-1.8` MD; 1-stage `PaddleOCR-VL-1.8` `"OCR:"` scores `68.3%` with `88.3%` exact total, while out-of-the-box 2-stage with default header/footer stripping scores `26.7%`).
+Bold marks the best result per output mode. On these invoices, Gemini 3.1 Flash Lite in the cloud is more accurate than this model, and the base model transcribes plain Markdown slightly better than our fine-tune (`75.0%` vs. `70.0%`). What the fine-tuning adds is finished accounting fields as strict JSON (`86.7%` vs. `0.0%` JSON for `PaddleOCR-VL-1.8` on BelegBench-DE-60, and `p = 0.0018` exact McNemar vs. steelmanned `PaddleOCR-VL-1.8` MD; see Table 2 where `LightOnOCR-3-0.8B` base also scores `0.0%` in JSON mode on `v1-hard`. On BelegBench-DE-60, 1-stage `PaddleOCR-VL-1.8` `"OCR:"` scores `68.3%` with `88.3%` exact total, while out-of-the-box 2-stage with default header/footer stripping scores `26.7%`).
 
 ### 2. Simulated Phone Photos (60 Severely Degraded Documents, Our Own Synthetic Test)
 
