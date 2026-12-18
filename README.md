@@ -22,12 +22,12 @@ tags:
 A **711 MiB**, 100% offline, **Apache-2.0** vision-language model for German and international accounting documents. It turns smartphone photos and scans directly into schema-valid accounting JSON or clean Markdown on an **everyday laptop, modern smartphone, or GPU-free server** (~1.5 GB RAM, zero cloud calls).
 
 - **German and EU accounting focus:** *Eingangsrechnungen*, *Kassenbons* and *Bewirtungsbelege* (including handwritten tips), *Kontoauszüge* with `S`/`H` debit-credit markers, *Lohnabrechnungen*, and automatic abstention (`doc_type: "other"`) on non-booking documents.
-- **Strong offline OCR accuracy:** `86.7%` (`52/60`) booking-ready JSON on the held-out split (`DE rows 2900–2959`, 0 overlapping documents) of [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0, vs. `68.3%` Mistral OCR general-purpose cloud baseline via OpenRouter API, Dec 2026; the cloud model Gemini 3.1 Flash Lite reaches `96.7%`) and `61.7%` JSON / `55.0%` Markdown on severely degraded smartphone photos (`2.1x` LightOnOCR-3, `4.1x` Mistral OCR).
+- **Strong offline OCR accuracy:** `86.7%` (`52/60`) booking-ready JSON on the held-out split (60 invoices, `de_02900` to `de_03022`, 0 overlapping documents) of [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0, vs. `68.3%` Mistral OCR general-purpose cloud baseline via OpenRouter API, Dec 2026; the cloud model Gemini 3.1 Flash Lite reaches `96.7%`) and `61.7%` JSON / `55.0%` Markdown on severely degraded simulated phone photos from our own synthetic test (`2.1x` LightOnOCR-3, `4.1x` Mistral OCR).
 - **Compact GGUF footprint:** `711 MiB` total on disk (`515 MiB` `Q4_K_M` weights + `196 MiB` vision projector), small enough for a regular notebook, phone, or Raspberry Pi with no GPU required.
 - **Permissive open weights:** Standalone commercial use permitted under **Apache-2.0**. A commercial OEM runtime (`klaracase Beleg OCR SDK`) is described at the bottom for vendors embedding a native C-ABI / WASM engine with verified accounting checks.
 
 <div align="center">
-  <img src="assets/benchmark-overview.png" alt="klaracase Beleg OCR 0.8B benchmark overview on BelegBench-DE-60 and hard smartphone photos" width="100%" />
+  <img src="assets/benchmark-overview.png" alt="klaracase Beleg OCR 0.8B benchmark overview on BelegBench-DE-60 and simulated phone photos" width="100%" />
 </div>
 
 ## Try It Out
@@ -204,21 +204,21 @@ sha256sum --ignore-missing -c SHA256SUMS.txt
 
 ## Benchmarks
 
-Every `klaracase` result below was measured locally with no GPU using the **711 MiB total `Q4_K_M` bundle** (`515 MiB` weights + `196 MiB` vision projector, ~1.5 GB RAM) at `temperature=0.0` (`0.00 EUR/page`, zero cloud calls) with the same deterministic accounting scorer used for cloud baselines.
+Every `klaracase` result below was measured locally on an AMD Ryzen 9 7940HS, using its integrated graphics (llama.cpp with Vulkan), with the **711 MiB total `Q4_K_M` bundle** (`515 MiB` weights + `196 MiB` vision projector, ~1.5 GB RAM) at `temperature=0.0` (`0.00 EUR/page`, zero cloud calls) with the same deterministic accounting scorer used for cloud baselines. The model also runs on a CPU without any GPU; that is slower, and single characters can differ from the results below.
 
-- **External public benchmark + open German accounting stress suites:** Table 1 uses the held-out test split (`DE rows 2900–2959`, 0 overlapping documents with training) of [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0; training used disjoint `DE rows 0–549` and `AT rows 0–99`). Tables 2 and 3 evaluate German accounting edge cases absent from general invoice benchmarks (Sparkasse `S`/`H` debit-credit bank statements, handwritten hospitality tips, DATEV payroll slips).
+- **External public benchmark + open German accounting stress suites:** Table 1 uses the held-out test split (60 invoices, `de_02900` to `de_03022`, 0 overlapping documents with training) of [`keyvan-ai/belegbench`](https://huggingface.co/datasets/keyvan-ai/belegbench) (Apache-2.0; training used disjoint `DE rows 0–549` and `AT rows 0–99`). Tables 2 and 3 use our own synthetic test documents and evaluate German accounting edge cases absent from general invoice benchmarks (Sparkasse `S`/`H` debit-credit bank statements, handwritten hospitality tips, DATEV payroll slips).
 - **Reproduce these numbers:** Deterministic scorers and the exact `BelegBench-DE-60` row-index manifest are included under Apache-2.0 in **[`benchmarks/`](benchmarks/README.md)**.
 - **Baseline version note:** `Mistral OCR` is a general-purpose cloud OCR baseline recorded on Dec 2026 via OpenRouter's hosted `file-parser` plugin (`engine: "mistral-ocr"`, `$2.00 / 1,000 pages`; OpenRouter routes to Mistral's live OCR engine without returning a pinned checkpoint ID in responses). `Gemini 3.1 Flash Lite` is a general-purpose cloud model (`google/gemini-3.1-flash-lite`), recorded in Dec 2026 via the OpenRouter API on the same documents with the same scorer.
 
 ### 1. Held-Out `BelegBench-DE-60` (`keyvan-ai/belegbench`, Apache-2.0)
 
-Disjoint held-out test split (`DE rows 2900–2959`, 0 overlapping documents with training: 30 clean + 30 degraded German invoices):
+Disjoint held-out test split (`de_02900` to `de_03022`, 0 overlapping documents with training: 30 clean + 30 degraded German invoices):
 
 | Model | Runtime | Booking-Ready | Clean / Degraded | Exact Total |
 | :--- | :--- | ---: | ---: | ---: |
-| **`klaracase/beleg-ocr-0.8b` (JSON)** | **CPU · 711 MiB** | 86.7% | 93.3% / 80.0% | 96.7% |
+| **`klaracase/beleg-ocr-0.8b` (JSON)** | **Local · 711 MiB** | 86.7% | 93.3% / 80.0% | 96.7% |
 | `Gemini 3.1 Flash Lite` *(OpenRouter API, 12/2026, JSON)* | Cloud LLM API | **96.7%** | **100.0% / 93.3%** | **98.3%** |
-| **`klaracase/beleg-ocr-0.8b` (MD)** | **CPU · 711 MiB** | 70.0% | 76.7% / 63.3% | **100.0%** |
+| **`klaracase/beleg-ocr-0.8b` (MD)** | **Local · 711 MiB** | 70.0% | 76.7% / 63.3% | **100.0%** |
 | `Gemini 3.1 Flash Lite` *(OpenRouter API, 12/2026, MD)* | Cloud LLM API | **81.7%** | **83.3% / 80.0%** | **100.0%** |
 | `LightOnOCR-3-0.8B` (base, MD) | Local | 75.0% | 80.0% / 70.0% | **100.0%** |
 | `Mistral OCR` *(OpenRouter API, 12/2026, MD)* | Cloud OCR API | 68.3% | 76.7% / 60.0% | **100.0%** |
@@ -226,13 +226,13 @@ Disjoint held-out test split (`DE rows 2900–2959`, 0 overlapping documents wit
 
 Bold marks the best result per output mode. On these invoices, Gemini 3.1 Flash Lite in the cloud is more accurate than this model, and the base model transcribes plain Markdown slightly better than our fine-tune (`75.0%` vs. `70.0%`). What the fine-tuning adds is finished accounting fields as strict JSON (see Table 2, where the base model scores `0.0%` in JSON mode).
 
-### 2. Hard Smartphone Photos (60 Severely Degraded Documents)
+### 2. Simulated Phone Photos (60 Severely Degraded Documents, Our Own Synthetic Test)
 
 Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips across invoices, receipts, bank statements, and payroll slips:
 
 | Model | Runtime | JSON Ready | MD Ready | Critical Facts |
 | :--- | :--- | ---: | ---: | ---: |
-| **`klaracase/beleg-ocr-0.8b` (Q4)** | **CPU · 711 MiB** | **61.7%** | 55.0% | **93.9%** |
+| **`klaracase/beleg-ocr-0.8b` (Q4)** | **Local · 711 MiB** | **61.7%** | 55.0% | **93.9%** |
 | `Gemini 3.1 Flash Lite` *(OpenRouter API, 12/2026)* | Cloud LLM API | 45.0% | **60.0%** | 93.5% |
 | `LightOnOCR-3-0.8B` (base) | Local | 0.0% | 26.7% | 86.6% |
 | `Qwen3.5-2B` (base) | Local | 1.7% | 23.3% | 84.1% |
@@ -242,9 +242,9 @@ Glare, shadows, coffee stains, folds, stamps, and handwritten hospitality tips a
 With 60 documents, the JSON lead over Gemini 3.1 Flash Lite (37 vs. 27 booking-ready) is not statistically significant (exact McNemar test, p = 0.064).
 
 <details>
-<summary>Full metric breakdown: Hard Smartphone Photos (strict JSON &amp; Markdown) + Standard Scans (60 docs)</summary>
+<summary>Full metric breakdown: Simulated Phone Photos (strict JSON &amp; Markdown) + Standard Scans (60 docs)</summary>
 
-**Hard Smartphone Photos, Strict Accounting JSON (60 documents):**
+**Simulated Phone Photos, Strict Accounting JSON (60 documents):**
 
 | Model | Ready | Schema | Reconciled | Exact Total | Bank `S`/`H` | Payroll |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -253,7 +253,7 @@ With 60 documents, the JSON lead over Gemini 3.1 Flash Lite (37 vs. 27 booking-r
 | `Qwen3.5-2B` (base) | 1.7% | 31.7% | 1.7% | 11.7% | 0.0% | 0.0% |
 | `LightOnOCR-3-0.8B` (base) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 
-**Hard Smartphone Photos, Clean Markdown (60 documents):**
+**Simulated Phone Photos, Clean Markdown (60 documents):**
 
 | Model | Ready | Critical Facts | Bank `S`/`H` Signs | Table Rows |
 | :--- | ---: | ---: | ---: | ---: |
@@ -264,12 +264,12 @@ With 60 documents, the JSON lead over Gemini 3.1 Flash Lite (37 vs. 27 booking-r
 | `Mistral OCR` *(OpenRouter API, 12/2026)* | 13.3% | 66.5% | 57.0% | 72.1% |
 | `PaddleOCR PP-OCRv4` | 0.0% | 71.2% | 68.4% | 27.8% |
 
-**Standard Scans and Phone Photos (60 documents):**
+**Standard Scans and Simulated Phone Photos (60 documents):**
 
 | Model | Mode | Booking-Ready | Critical Facts | Exact Totals / `S`/`H` |
 | :--- | :--- | ---: | ---: | ---: |
-| **`klaracase/beleg-ocr-0.8b` (Q4)** | **MD · CPU** | **100.0% (60/60)** | **100.0%** | **100.0%** |
-| **`klaracase/beleg-ocr-0.8b` (Q4)** | **JSON · CPU** | **98.3% (59/60)** | **100.0%** | **100.0%** |
+| **`klaracase/beleg-ocr-0.8b` (Q4)** | **MD · Local** | **100.0% (60/60)** | **100.0%** | **100.0%** |
+| **`klaracase/beleg-ocr-0.8b` (Q4)** | **JSON · Local** | **98.3% (59/60)** | **100.0%** | **100.0%** |
 | `LightOnOCR-3-0.8B` (base) | MD · Local | 98.3% (59/60) | 99.8% | 100.0% |
 | `LightOnOCR-3-4B` (base) | MD · Local | 91.7% (55/60) | 98.4% | 99.3% |
 | `Qwen3.5-2B` (base) | MD · Local | 85.0% (51/60) | 96.5% | 98.7% |

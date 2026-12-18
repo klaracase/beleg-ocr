@@ -24,6 +24,8 @@ llama-server -hf klaracase/beleg-ocr-0.8b:Q4_K_M --port 8080
 
 ### 3. Materialize the 60-invoice slice and run evaluation
 
+The reference values below were measured with integrated graphics (llama.cpp with Vulkan). A CPU-only run can differ in single characters.
+
 ```bash
 # Materialize the exact 30 clean + 30 degraded invoices from keyvan-ai/belegbench
 python3 benchmarks/eval_belegbench.py \
