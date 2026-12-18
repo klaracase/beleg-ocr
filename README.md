@@ -36,7 +36,7 @@ No GPU and no cloud API key required. Pick whichever local runtime fits your wor
 
 ### Option 0: Try It Directly in Your Browser (Zero Install, 100% Local)
 
-Open **[demo.klaracase.de/ocr](https://demo.klaracase.de/ocr)** ([English](https://demo.klaracase.de/en/ocr)) to run `klaracase/beleg-ocr-0.8b` (`711 MiB` GGUF) completely offline inside your browser via WebAssembly and local OPFS storage (zero uploads, installable MIT-licensed PWA). Browser WebAssembly is a sandboxed preview (expect ~30 seconds to a few minutes per page depending on device); native `llama.cpp` or GPU server runtimes below drop latency to sub-second.
+Open **[demo.klaracase.de/ocr](https://demo.klaracase.de/ocr)** ([English](https://demo.klaracase.de/en/ocr)) to run `klaracase/beleg-ocr-0.8b` (`711 MiB` GGUF) completely offline inside your browser via WebAssembly and local OPFS storage (zero uploads, installable MIT-licensed PWA). Browser WebAssembly is a sandboxed preview (expect ~30 seconds to a few minutes per page depending on device); the native `llama.cpp` runtimes below are faster: in our benchmark runs on an AMD Ryzen 9 7940HS with integrated graphics, one invoice page took about 11 seconds on average. CPU-only test runs of one page took about 30 to 35 seconds.
 
 ### Option 1: Desktop App with No Terminal ([LM Studio](https://lmstudio.ai/))
 
